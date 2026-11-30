@@ -9,6 +9,7 @@ interface MapWrapperProps {
   placeB: Place | null;
   userTimezone: string;
   userPlace?: Place | null;
+  timeOffsetMinutes?: number;
   onSelectPlace?: (place: Place) => void;
   className?: string;
 }

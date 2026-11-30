@@ -310,7 +310,10 @@ export default async function TimeDifferencePage({ params }: PageProps) {
         <div className="p-4 bg-neutral-100 rounded-xl text-xs space-y-2">
           <p>Time difference between {placeA.name} and {placeB.name}: {diff.verbalSummary}</p>
           <p>Distance: {dist.formattedKm} ({dist.formattedMiles}).</p>
-          <p>Calling window: {bestTime.overlapHoursCount} hours of daylight overlap.</p>
+          <p>
+            Shared awake window (9:00 AM – 9:00 PM): {bestTime.formattedDuration} ({bestTime.recommendedWindowFrom} in {placeA.name}).
+            {bestTime.hasOfficeOverlap ? ` Business hours overlap (9:00 AM – 5:00 PM): ${bestTime.officeFormattedDuration}.` : ""}
+          </p>
         </div>
       </noscript>
     </div>

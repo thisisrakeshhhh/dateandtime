@@ -8,12 +8,14 @@ import { computeSolarTerminator } from "@/lib/solar";
 import { isCoordinateDaytime, getPlaceTimeInfo } from "@/lib/time";
 import { getVisibleMapPlaces, MapLabelItem } from "@/lib/mapLabels";
 import { megaCities } from "@/lib/megaCities";
+import { DateTime } from "luxon";
 
 interface WorldMapProps {
   placeA: Place | null;
   placeB: Place | null;
   userTimezone: string;
   userPlace?: Place | null;
+  timeOffsetMinutes?: number;
   onSelectPlace?: (place: Place) => void;
   className?: string;
 }
@@ -69,12 +71,15 @@ export default function WorldMap({
   placeB,
   userTimezone,
   userPlace,
+  timeOffsetMinutes = 0,
   onSelectPlace,
   className = "h-full w-full",
 }: WorldMapProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const [mapReady, setMapReady] = useState<L.Map | null>(null);
+  const timeOffsetRef = useRef<number>(timeOffsetMinutes);
+  timeOffsetRef.current = timeOffsetMinutes;
 
   // Layer groups
   const terminatorLayerRef = useRef<L.Polygon | null>(null);
@@ -104,7 +109,8 @@ export default function WorldMap({
     };
 
     const userCoords = userPlace ? { lat: userPlace.lat, lng: userPlace.lng } : undefined;
-    const labelItems: MapLabelItem[] = getVisibleMapPlaces(zoom, userTimezone || "UTC", b, userCoords);
+    const refDt = DateTime.now().plus({ minutes: timeOffsetRef.current });
+    const labelItems: MapLabelItem[] = getVisibleMapPlaces(zoom, userTimezone || "UTC", b, userCoords, refDt);
 
     // Screen-space bounding boxes to prevent ANY label overlap
     const occupiedBoxes: Array<{
@@ -272,14 +278,17 @@ export default function WorldMap({
     };
   }, [updateLabels]);
 
-  // 2. Terminator & Night Lights updates every minute
+  // 2. Terminator & Night Lights updates every minute and on time-travel scrub
   useEffect(() => {
     const map = mapReady;
     if (!map) return;
 
     function updateDayNight() {
       if (!map) return;
-      const termData = computeSolarTerminator(new Date());
+      const offsetMs = timeOffsetMinutes * 60000;
+      const targetDate = new Date(Date.now() + offsetMs);
+      const targetDt = DateTime.fromJSDate(targetDate);
+      const termData = computeSolarTerminator(targetDate);
 
       // Seamless Multi-Polygon covering standard world and wrapped horizontally adjacent copies [-540, 540]
       const base = termData.nightPolygonLatLngs;
@@ -307,7 +316,7 @@ export default function WorldMap({
         nightLightsGroupRef.current.clearLayers();
 
         prominentCities.forEach((city) => {
-          const isDay = isCoordinateDaytime(city.lat, city.lng);
+          const isDay = isCoordinateDaytime(city.lat, city.lng, targetDt);
           if (!isDay) {
             [-360, 0, 360].forEach((offset) => {
               const lightMarker = L.circleMarker([city.lat, city.lng + offset], {
@@ -347,9 +356,8 @@ export default function WorldMap({
       }
     }
 
-    const initialTimer = setTimeout(() => {
-      updateDayNight();
-    }, 120);
+    updateDayNight();
+    updateLabels();
 
     const interval = setInterval(() => {
       updateDayNight();
@@ -357,10 +365,11 @@ export default function WorldMap({
     }, 60000);
 
     return () => {
-      clearTimeout(initialTimer);
       clearInterval(interval);
     };
-  }, [mapReady, prominentCities, onSelectPlace, updateLabels]);
+  }, [mapReady, prominentCities, onSelectPlace, updateLabels, timeOffsetMinutes]);
+
+  const lastCameraKeyRef = useRef<string>("");
 
   // 3. Render Markers for Place A & Place B, curved Great-Circle line, and fly-to
   useEffect(() => {
@@ -379,10 +388,11 @@ export default function WorldMap({
     updateLabels();
 
     const boundsLatLngs: L.LatLngExpression[] = [];
+    const targetDt = DateTime.now().plus({ minutes: timeOffsetMinutes });
 
     // Place A Marker
     if (placeA) {
-      const timeInfoA = getPlaceTimeInfo(placeA.timezone, placeA.lat, placeA.lng);
+      const timeInfoA = getPlaceTimeInfo(placeA.timezone, placeA.lat, placeA.lng, targetDt);
       const iconA = L.divIcon({
         className: "custom-selected-marker",
         html: `
@@ -406,7 +416,7 @@ export default function WorldMap({
 
     // Place B Marker
     if (placeB) {
-      const timeInfoB = getPlaceTimeInfo(placeB.timezone, placeB.lat, placeB.lng);
+      const timeInfoB = getPlaceTimeInfo(placeB.timezone, placeB.lat, placeB.lng, targetDt);
       const iconB = L.divIcon({
         className: "custom-selected-marker",
         html: `
@@ -429,6 +439,12 @@ export default function WorldMap({
     }
 
     // Great-Circle Curved Route Line if both places exist
+    const cameraKey = `${placeA?.slug || ""}|${placeB?.slug || ""}`;
+    const shouldMoveCamera = lastCameraKeyRef.current !== cameraKey;
+    if (shouldMoveCamera) {
+      lastCameraKeyRef.current = cameraKey;
+    }
+
     if (placeA && placeB) {
       const arcPoints = getGreatCircleArc(
         placeA.lat,
@@ -447,20 +463,22 @@ export default function WorldMap({
 
       flightPathLayerRef.current = path;
 
-      try {
-        map.fitBounds(L.latLngBounds(boundsLatLngs), {
-          padding: [60, 60],
-          maxZoom: 6,
-          animate: true,
-        });
-      } catch {
+      if (shouldMoveCamera) {
         try {
-          map.setView([placeA.lat, placeA.lng], 4);
+          map.fitBounds(L.latLngBounds(boundsLatLngs), {
+            padding: [60, 60],
+            maxZoom: 6,
+            animate: true,
+          });
         } catch {
-          // Ignore if map pane position not ready
+          try {
+            map.setView([placeA.lat, placeA.lng], 4);
+          } catch {
+            // Ignore if map pane position not ready
+          }
         }
       }
-    } else if (placeA && !placeB) {
+    } else if (placeA && !placeB && shouldMoveCamera) {
       // Single place: fly to it smoothly with safety check
       try {
         if (typeof map.flyTo === "function") {
@@ -476,7 +494,7 @@ export default function WorldMap({
         }
       }
     }
-  }, [mapReady, placeA, placeB, updateLabels]);
+  }, [mapReady, placeA, placeB, updateLabels, timeOffsetMinutes]);
 
   return (
     <div className={`relative overflow-hidden ${className}`}>

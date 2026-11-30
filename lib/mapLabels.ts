@@ -70,9 +70,10 @@ export function getVisibleMapPlaces(
   zoom: number,
   userTimezone: string,
   bounds?: { north: number; south: number; east: number; west: number },
-  userCoordinates?: { lat: number; lng: number }
+  userCoordinates?: { lat: number; lng: number },
+  referenceDate?: DateTime
 ): MapLabelItem[] {
-  const now = DateTime.now();
+  const now = referenceDate || DateTime.now();
   const userNow = now.setZone(userTimezone);
   const userOffset = userNow.offset;
   const userDateStr = userNow.toFormat("yyyy-MM-dd");

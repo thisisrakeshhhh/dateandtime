@@ -2,12 +2,14 @@ import { describe, it, expect } from "vitest";
 import {
   getPlaceBySlug,
   getCityBySlug,
+  getCities,
   searchPlaces,
   getAllPlaces,
   getPopularPairs,
   getRelatedPairs,
   getCityGoogleMapsInfo,
 } from "../lib/places";
+import { DateTime } from "luxon";
 
 describe("Places Dataset & Lookup Utilities", () => {
   it("loads countries and cities properly", () => {
@@ -102,6 +104,31 @@ describe("Places Dataset & Lookup Utilities", () => {
       expect(info.distanceFromUserKm).toBeGreaterThan(0);
       expect(info.formattedDistanceFromUser).toContain("from your location");
       expect(info.formattedPopulation).toBeDefined();
+    });
+  });
+
+  describe("City dataset integrity", () => {
+    it("has unique slugs, no duplicate city+country pairs, valid coordinates, and valid IANA timezones", () => {
+      const cities = getCities();
+      const slugs = new Set<string>();
+      const nameCountryPairs = new Set<string>();
+
+      for (const city of cities) {
+        expect(slugs.has(city.slug)).toBe(false);
+        slugs.add(city.slug);
+
+        const pairKey = `${city.name}|${city.countryIso}`;
+        expect(nameCountryPairs.has(pairKey)).toBe(false);
+        nameCountryPairs.add(pairKey);
+
+        expect(city.lat).toBeGreaterThanOrEqual(-90);
+        expect(city.lat).toBeLessThanOrEqual(90);
+        expect(city.lng).toBeGreaterThanOrEqual(-180);
+        expect(city.lng).toBeLessThanOrEqual(180);
+
+        const dt = DateTime.now().setZone(city.timezone);
+        expect(dt.isValid).toBe(true);
+      }
     });
   });
 });

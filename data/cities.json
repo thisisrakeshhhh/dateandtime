@@ -1188,18 +1188,6 @@
     "areaKm2": 18
   },
   {
-    "name": "Cambridge",
-    "slug": "cambridge-uk",
-    "country": "United Kingdom",
-    "countrySlug": "united-kingdom",
-    "countryIso": "GB",
-    "lat": 52.2053,
-    "lng": 0.1218,
-    "timezone": "Europe/London",
-    "population": 145700,
-    "areaKm2": 41
-  },
-  {
     "name": "Canberra",
     "slug": "canberra",
     "country": "Australia",
@@ -6730,18 +6718,6 @@
     "timezone": "Europe/Rome",
     "population": 259608,
     "areaKm2": 144
-  },
-  {
-    "name": "Victoria",
-    "slug": "victoria-bc",
-    "country": "Canada",
-    "countrySlug": "canada",
-    "countryIso": "CA",
-    "lat": 48.4284,
-    "lng": -123.3656,
-    "timezone": "America/Vancouver",
-    "population": 91861,
-    "areaKm2": 19
   },
   {
     "name": "Victoria",

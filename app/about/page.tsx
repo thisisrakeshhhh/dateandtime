@@ -75,12 +75,14 @@ export default function AboutPage() {
             <li>
               <strong>Real-Time Solar Terminator Mechanics:</strong> Our interactive map runs
               astronomical solar equations (declination, solar hour angle, and equation of time) to
-              compute the exact curve of sunlight and darkness over the planet, updated every sixty seconds.
+              compute an astronomical approximation of sunlight and darkness over the planet, updated
+              every sixty seconds. It is not a local weather or atmospheric visibility forecast.
             </li>
             <li>
               <strong>Haversine Geodetic Formulation:</strong> Great-circle distances and initial
-              compass bearings are mathematically derived using the spherical Earth radius model,
-              providing realistic non-stop flight estimates.
+              compass bearings are mathematically derived using the spherical Earth radius model to
+              compute straight-line distance and estimated flight time (actual commercial flight
+              routes and durations vary with airspace corridors and wind).
             </li>
           </ul>
         </section>

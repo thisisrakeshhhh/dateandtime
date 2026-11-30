@@ -140,27 +140,36 @@ export default function Navbar() {
       } catch {}
 
       try {
-        const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        if (detected) {
-          setUserTimezone(detected);
-          const matched = getPlaceByTimezone(detected);
-          if (matched) {
-            setUserPlace(matched);
+        const hasTimePermission = localStorage.getItem("timebridge_time_permission") === "granted";
+        if (hasTimePermission) {
+          const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (detected) {
+            setUserTimezone(detected);
+            const matched = getPlaceByTimezone(detected);
+            if (matched) {
+              setUserPlace(matched);
+            }
+            updateTime(detected);
+            return;
           }
-          updateTime(detected);
         }
       } catch {
-        setUserTimezone("UTC");
-        updateTime("UTC");
+        // Ignore storage/Intl errors
       }
+      setUserTimezone("UTC");
+      setUserPlace(null);
+      setCurrentTimeStr("");
     }
 
     initLocation();
     window.addEventListener("timebridge-location-updated", initLocation);
 
     const timer = setInterval(() => {
-      const tz = userTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-      updateTime(tz);
+      if (userPlace?.timezone) {
+        updateTime(userPlace.timezone);
+      } else if (userTimezone && userTimezone !== "UTC") {
+        updateTime(userTimezone);
+      }
     }, 15000);
 
     return () => {
@@ -277,6 +286,23 @@ export default function Navbar() {
     }
   }
 
+  function handleAllowDeviceTime() {
+    setLocationMenuOpen(false);
+    try {
+      localStorage.setItem("timebridge_time_permission", "granted");
+      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (detected) {
+        setUserTimezone(detected);
+        const matched = getPlaceByTimezone(detected);
+        if (matched) {
+          setUserPlace(matched);
+          localStorage.setItem("timebridge_user_place", JSON.stringify(matched));
+        }
+      }
+      window.dispatchEvent(new CustomEvent("timebridge-location-updated"));
+    } catch {}
+  }
+
   function handleChangeLocation() {
     setLocationMenuOpen(false);
     window.dispatchEvent(new CustomEvent("open-location-modal"));
@@ -348,6 +374,15 @@ export default function Navbar() {
                     >
                       <MapPin className="w-3.5 h-3.5 text-[#E85D4E] shrink-0" />
                       <span>Change location</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={handleAllowDeviceTime}
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/10 hover:text-[#E85D4E] transition-colors cursor-pointer text-left"
+                    >
+                      <Clock className="w-3.5 h-3.5 text-[#E85D4E] shrink-0" />
+                      <span>Use my device time</span>
                     </button>
                     <button
                       type="button"

@@ -11,6 +11,7 @@ import WorldMapContainer from "@/components/Map";
 import PlaceDetailsCard from "@/components/PlaceDetailsCard";
 import CompareCard from "@/components/CompareCard";
 import LocationModal from "@/components/LocationModal";
+import { PinnedWatchlist, TimeTravelScrubber } from "@/components/MapEngagementBar";
 
 interface HomeClientProps {
   initialPlaceA: Place | null;
@@ -28,6 +29,61 @@ export default function HomeClient({
   const [isComparing, setIsComparing] = useState<boolean>(!!(initialPlaceA && initialPlaceB));
   const [showSidePanel, setShowSidePanel] = useState<boolean>(true);
   const [isLocating, setIsLocating] = useState<boolean>(false);
+  const [timeOffsetMinutes, setTimeOffsetMinutes] = useState<number>(0);
+  const [pinnedPlaces, setPinnedPlaces] = useState<Place[]>([]);
+
+  // Load pinned cities from localStorage (with sensible starter defaults)
+  useEffect(() => {
+    const all = getAllPlaces();
+    const defaultSlugs = ["new-york", "london", "tokyo", "dubai"];
+    try {
+      const saved = localStorage.getItem("timebridge_pinned_slugs");
+      if (saved !== null) {
+        const slugs = JSON.parse(saved) as string[];
+        if (Array.isArray(slugs)) {
+          setPinnedPlaces(
+            slugs
+              .map((s) => all.find((p) => p.slug === s))
+              .filter((p): p is Place => Boolean(p))
+          );
+          return;
+        }
+      }
+    } catch {}
+    setPinnedPlaces(
+      defaultSlugs
+        .map((s) => all.find((p) => p.slug === s))
+        .filter((p): p is Place => Boolean(p))
+    );
+  }, []);
+
+  function savePinnedSlugs(places: Place[]) {
+    try {
+      localStorage.setItem(
+        "timebridge_pinned_slugs",
+        JSON.stringify(places.map((p) => p.slug))
+      );
+    } catch {}
+  }
+
+  function handleTogglePin(place: Place) {
+    setPinnedPlaces((prev) => {
+      const exists = prev.some((p) => p.slug === place.slug);
+      const next = exists
+        ? prev.filter((p) => p.slug !== place.slug)
+        : [place, ...prev].slice(0, 6);
+      savePinnedSlugs(next);
+      return next;
+    });
+  }
+
+  function handleRemovePin(slug: string) {
+    setPinnedPlaces((prev) => {
+      const next = prev.filter((p) => p.slug !== slug);
+      savePinnedSlugs(next);
+      return next;
+    });
+  }
 
   function handleRequestGeolocation() {
     if (typeof navigator !== "undefined" && navigator.geolocation) {
@@ -65,32 +121,41 @@ export default function HomeClient({
     }
   }
 
-  // Auto-detect user's timezone on mount (or use saved location if exists)
+  // Load user's saved location or browser timezone ONLY if user granted permission
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("timebridge_user_place");
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && parsed.name) {
-          setUserPlace(parsed);
-          setUserTimezone(parsed.timezone);
-          return;
+    function syncLocation() {
+      try {
+        const saved = localStorage.getItem("timebridge_user_place");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.name) {
+            setUserPlace(parsed);
+            setUserTimezone(parsed.timezone);
+            return;
+          }
         }
-      }
-    } catch {}
+      } catch {}
 
-    try {
-      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      if (detected) {
-        setUserTimezone(detected);
-        const matched = getPlaceByTimezone(detected);
-        if (matched) {
-          setUserPlace(matched);
+      try {
+        const hasTimePermission = localStorage.getItem("timebridge_time_permission") === "granted";
+        if (hasTimePermission) {
+          const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if (detected) {
+            setUserTimezone(detected);
+            const matched = getPlaceByTimezone(detected);
+            if (matched) {
+              setUserPlace(matched);
+            }
+          }
         }
+      } catch {
+        // Fallback silently to UTC
       }
-    } catch {
-      // Fallback silently to UTC
     }
+
+    syncLocation();
+    window.addEventListener("timebridge-location-updated", syncLocation);
+    return () => window.removeEventListener("timebridge-location-updated", syncLocation);
   }, [initialPlaceA, initialPlaceB]);
 
   // Listen for search selections from the top navigation
@@ -188,8 +253,26 @@ export default function HomeClient({
           placeB={placeB}
           userTimezone={userTimezone}
           userPlace={userPlace}
+          timeOffsetMinutes={timeOffsetMinutes}
           onSelectPlace={handleSelectPlace}
           className="w-full h-full"
+        />
+
+        {/* Pinned Cities Watchlist */}
+        <PinnedWatchlist
+          pinnedPlaces={pinnedPlaces}
+          activePlaceSlug={placeA?.slug}
+          timeOffsetMinutes={timeOffsetMinutes}
+          onSelectPlace={handleSelectPlace}
+          onRemovePin={handleRemovePin}
+        />
+
+        {/* Interactive 24h Solar Time Travel Scrubber */}
+        <TimeTravelScrubber
+          timeOffsetMinutes={timeOffsetMinutes}
+          onChangeOffset={setTimeOffsetMinutes}
+          userTimezone={userTimezone}
+          hiddenOnMobile={showSidePanel && !!(placeA || placeB)}
         />
 
         {/* One-Time Location Modal Popup */}
@@ -215,6 +298,8 @@ export default function HomeClient({
                 place={placeA}
                 userPlace={userPlace}
                 userTimezone={userTimezone}
+                isPinned={pinnedPlaces.some((p) => p.slug === placeA.slug)}
+                onTogglePin={handleTogglePin}
                 onCompareWith={handleCompareWith}
                 onClose={() => setShowSidePanel(false)}
               />

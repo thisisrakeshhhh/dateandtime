@@ -27,6 +27,7 @@ import {
   Users,
   Compass,
   Globe2,
+  Bookmark,
 } from "lucide-react";
 import { DateTime } from "luxon";
 
@@ -61,6 +62,8 @@ interface PlaceDetailsCardProps {
   place: Place;
   userPlace?: Place | null;
   userTimezone: string;
+  isPinned?: boolean;
+  onTogglePin?: (place: Place) => void;
   onCompareWith: (place: Place) => void;
   onClose: () => void;
 }
@@ -69,6 +72,8 @@ export default function PlaceDetailsCard({
   place,
   userPlace,
   userTimezone,
+  isPinned = false,
+  onTogglePin,
   onCompareWith,
   onClose,
 }: PlaceDetailsCardProps) {
@@ -177,13 +182,30 @@ export default function PlaceDetailsCard({
             </p>
           </div>
         </div>
-        <button
-          onClick={onClose}
-          aria-label="Close details"
-          className="p-2 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors shrink-0 cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-1 shrink-0">
+          {onTogglePin && (
+            <button
+              type="button"
+              onClick={() => onTogglePin(place)}
+              aria-label={isPinned ? "Unpin city from watchlist" : "Pin city to watchlist"}
+              title={isPinned ? "Pinned to watchlist" : "Pin to watchlist"}
+              className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                isPinned
+                  ? "bg-[#E85D4E]/15 text-[#E85D4E]"
+                  : "hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200"
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${isPinned ? "fill-current" : ""}`} />
+            </button>
+          )}
+          <button
+            onClick={onClose}
+            aria-label="Close details"
+            className="p-2 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
       </div>
 
       {/* Public Holiday Banner if active */}

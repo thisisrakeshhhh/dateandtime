@@ -186,3 +186,54 @@ If a bug or issue appears in production at any point:
 - [ ] **Day 5**: Check Google Search Console **Page indexing** report to monitor newly discovered and indexed pages.
 - [ ] **Day 7**: Review Search Console **Performance** tab for initial search queries and impressions.
 - [ ] **Week 2**: If indexing is healthy, prepare to advance from `INDEX_WAVE=1` to `INDEX_WAVE=2`.
+
+---
+
+## 11. Deploying to Cloudflare Workers (`@opennextjs/cloudflare`)
+
+TimeBridge is pre-configured for Cloudflare Workers using `@opennextjs/cloudflare` (`open-next.config.ts` and `wrangler.jsonc`).
+
+### 1. Authenticate Wrangler
+```bash
+npx wrangler login
+```
+
+### 2. Set Public Environment Variables (Build Time + Runtime)
+Unlike Vercel, Cloudflare Workers does not inject `VERCEL_PROJECT_PRODUCTION_URL`. You **must** set `NEXT_PUBLIC_SITE_URL` so canonical URLs, sitemaps, and Open Graph tags point to your domain.
+
+Create a `.env.production` (gitignored) or export before running `npm run deploy`:
+```bash
+NEXT_PUBLIC_SITE_URL=https://yourdomain.com
+INDEX_WAVE=1
+NEXT_PUBLIC_ENABLE_ADS=false
+```
+*(Or add a `"vars"` block in `wrangler.jsonc` for non-secret public variables).*
+
+### 3. Set Secret Environment Variables in Cloudflare
+Push your private keys directly to Cloudflare Workers Secrets:
+```bash
+npx wrangler secret put CONTACT_EMAIL
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put RESEND_FROM_EMAIL
+```
+
+### 4. Build, Preview & Deploy
+```bash
+# Build the OpenNext Cloudflare bundle (.open-next/worker.js)
+npm run build:cf
+
+# Optional: Preview locally on Wrangler
+npm run preview
+
+# Deploy to Cloudflare Workers
+npm run deploy
+```
+
+### 5. Attach Your Custom Domain on Cloudflare
+1. Open the **Cloudflare Dashboard** → **Workers & Pages** → **timebridge**.
+2. Go to **Settings** → **Domains & Routes** → **Add** → **Custom Domain**.
+3. Enter `yourdomain.com` (and `www.yourdomain.com` with a Redirect Rule to your primary host).
+4. Run the live smoke test:
+   ```bash
+   node scripts/smoke-test.mjs https://yourdomain.com
+   ```

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Navigation, X, Search, MapPin } from "lucide-react";
-import { Place, formatPlaceDisplayName, searchPlaces } from "@/lib/places";
+import { Navigation, X, Search, MapPin, Clock } from "lucide-react";
+import { Place, formatPlaceDisplayName, searchPlaces, getPlaceByTimezone } from "@/lib/places";
 import FlagIcon from "@/components/FlagIcon";
 
 interface LocationModalProps {
@@ -52,6 +52,22 @@ export default function LocationModal({
     try {
       localStorage.setItem("timebridge_location_prompt_dismissed", "true");
     } catch {}
+  }
+
+  function handleAllowTime() {
+    try {
+      localStorage.setItem("timebridge_time_permission", "granted");
+      const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (detected) {
+        const matched = getPlaceByTimezone(detected);
+        if (matched) {
+          localStorage.setItem("timebridge_user_place", JSON.stringify(matched));
+          if (onSetPlace) onSetPlace(matched);
+        }
+      }
+      window.dispatchEvent(new CustomEvent("timebridge-location-updated"));
+    } catch {}
+    handleDismiss();
   }
 
   function handleDetect() {
@@ -186,21 +202,30 @@ export default function LocationModal({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleAllowTime}
+            className="flex-1 min-w-[140px] py-2.5 px-3 rounded-xl border border-[#E85D4E]/40 bg-[#E85D4E]/10 hover:bg-[#E85D4E]/20 text-[#E85D4E] font-medium text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <Clock className="w-3.5 h-3.5" />
+            <span>Allow Local Time</span>
+          </button>
+
           <button
             type="button"
             onClick={handleDetect}
             disabled={isLocating}
-            className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#E85D4E] to-[#d94f40] hover:from-[#d94f40] hover:to-[#c84335] text-white font-medium text-xs transition-all flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(232,93,78,0.35)] hover:shadow-[0_6px_20px_rgba(232,93,78,0.45)] active:scale-[0.98] disabled:opacity-60 cursor-pointer"
+            className="flex-1 min-w-[140px] py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#E85D4E] to-[#d94f40] hover:from-[#d94f40] hover:to-[#c84335] text-white font-medium text-xs transition-all flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(232,93,78,0.35)] hover:shadow-[0_6px_20px_rgba(232,93,78,0.45)] active:scale-[0.98] disabled:opacity-60 cursor-pointer"
           >
             <Navigation className="w-3.5 h-3.5" />
-            <span>{isLocating ? "Detecting location..." : "Detect My Location"}</span>
+            <span>{isLocating ? "Detecting..." : "Use GPS Location"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleDismiss}
-            className="py-2.5 px-4 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-medium text-xs transition-colors cursor-pointer active:scale-[0.98]"
+            className="py-2.5 px-3.5 rounded-xl border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 font-medium text-xs transition-colors cursor-pointer active:scale-[0.98]"
           >
             Not now
           </button>

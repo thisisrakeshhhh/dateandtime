@@ -9,5 +9,10 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
+  },
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://timebridge.thisisrakesh21.workers.dev",
+    "INDEX_WAVE": "1",
+    "NEXT_PUBLIC_ENABLE_ADS": "false"
   }
 }

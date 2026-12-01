@@ -37,7 +37,7 @@ export function PinnedWatchlist({
   return (
     <div
       aria-label="Pinned cities watchlist"
-      className="absolute top-3 left-3 md:top-4 md:left-4 z-[1001] flex items-center gap-1.5 max-w-[calc(100%-24px)] md:max-w-[calc(100%-460px)] overflow-x-auto no-scrollbar py-0.5"
+      className="absolute top-3 left-3 md:top-4 md:left-4 z-[1001] flex items-center gap-1.5 max-w-[calc(100%-24px)] md:max-w-[calc(100%-460px)] overflow-x-auto no-scrollbar touch-pan-x py-0.5"
     >
       {pinnedPlaces.map((place) => {
         const info = getPlaceTimeInfo(place.timezone, place.lat, place.lng, refDt);
@@ -45,7 +45,7 @@ export function PinnedWatchlist({
         return (
           <div
             key={place.slug}
-            className={`group flex items-center gap-1.5 pl-2.5 pr-1.5 py-1.5 rounded-full text-xs font-medium backdrop-blur-md border shadow-sm transition-all shrink-0 ${
+            className={`group flex items-center gap-1.5 pl-3 pr-1.5 py-2 md:py-1.5 min-h-[36px] rounded-full text-xs font-medium backdrop-blur-md border shadow-sm transition-all shrink-0 ${
               isActive
                 ? "bg-neutral-900/90 text-white border-neutral-800 dark:bg-white/95 dark:text-neutral-900 dark:border-white"
                 : "bg-white/85 dark:bg-[#1a1a1a]/85 text-neutral-800 dark:text-neutral-100 border-neutral-200/80 dark:border-white/10 hover:border-[#E85D4E]/60"
@@ -108,6 +108,11 @@ export function TimeTravelScrubber({
   hiddenOnMobile = false,
 }: TimeTravelScrubberProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -135,7 +140,7 @@ export function TimeTravelScrubber({
   return (
     <div
       aria-label="Interactive 24-hour map time travel"
-      className={`absolute bottom-4 left-3 md:left-4 z-[1001] bg-white/90 dark:bg-[#1a1a1a]/90 backdrop-blur-md border border-neutral-200/80 dark:border-white/10 rounded-2xl shadow-lg px-3 py-2 flex items-center gap-2.5 max-w-[calc(100%-64px)] sm:max-w-[360px] ${
+      className={`absolute bottom-4 left-14 md:left-16 z-[1001] bg-white/90 dark:bg-[#1a1a1a]/90 backdrop-blur-md border border-neutral-200/80 dark:border-white/10 rounded-2xl shadow-lg px-3 py-2 flex items-center gap-2.5 max-w-[calc(100%-120px)] sm:max-w-[360px] ${
         hiddenOnMobile ? "hidden md:flex" : "flex"
       }`}
     >
@@ -144,7 +149,7 @@ export function TimeTravelScrubber({
         onClick={() => setIsPlaying((p) => !p)}
         aria-label={isPlaying ? "Pause solar time travel" : "Play solar time travel"}
         title={isPlaying ? "Pause" : "Animate day & night"}
-        className="w-7 h-7 rounded-full bg-[#E85D4E] text-white flex items-center justify-center shrink-0 hover:bg-[#d94f40] transition-colors cursor-pointer"
+        className="w-9 h-9 md:w-8 md:h-8 rounded-full bg-[#E85D4E] text-white flex items-center justify-center shrink-0 hover:bg-[#d94f40] transition-colors cursor-pointer"
       >
         {isPlaying ? (
           <Pause className="w-3.5 h-3.5" />
@@ -157,7 +162,7 @@ export function TimeTravelScrubber({
         <div className="flex items-center justify-between text-[11px] leading-none">
           <span className="font-semibold text-neutral-700 dark:text-neutral-200 flex items-center gap-1">
             <Clock className="w-3 h-3 text-[#E85D4E]" />
-            <span className="tabular-nums">{targetDt.toFormat("h:mm a")}</span>
+            <span className="tabular-nums">{mounted ? targetDt.toFormat("h:mm a") : "--:--"}</span>
           </span>
           <span
             className={`px-1.5 py-0.5 rounded text-[10px] font-bold tabular-nums ${

@@ -137,15 +137,12 @@ export default function HomeClient({
       } catch {}
 
       try {
-        const hasTimePermission = localStorage.getItem("timebridge_time_permission") === "granted";
-        if (hasTimePermission) {
-          const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
-          if (detected) {
-            setUserTimezone(detected);
-            const matched = getPlaceByTimezone(detected);
-            if (matched) {
-              setUserPlace(matched);
-            }
+        const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (detected) {
+          setUserTimezone(detected);
+          const matched = getPlaceByTimezone(detected);
+          if (matched) {
+            setUserPlace(matched);
           }
         }
       } catch {
@@ -246,7 +243,7 @@ export default function HomeClient({
   return (
     <div className="w-full flex flex-col">
       {/* Hero Fullscreen Google-Maps-Style Section (Directly under sticky top nav) */}
-      <div className="relative isolate z-0 w-full h-[calc(100vh-56px)] max-md:h-[calc(100vh-108px)] min-h-[520px] bg-neutral-100 dark:bg-[#141414] overflow-hidden">
+      <div className="relative isolate z-0 w-full h-[calc(100vh-56px)] max-md:h-[calc(100svh-108px)] min-h-[420px] md:min-h-[520px] bg-neutral-100 dark:bg-[#141414] overflow-hidden">
         {/* Fullscreen Interactive Leaflet Map */}
         <WorldMapContainer
           placeA={placeA}

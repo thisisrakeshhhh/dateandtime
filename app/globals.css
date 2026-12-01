@@ -217,3 +217,21 @@ body {
 .map-label-pill.is-selected .pill-day {
   color: #fef08a;
 }
+
+/* Mobile touch responsiveness & clean horizontal scrollbars */
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

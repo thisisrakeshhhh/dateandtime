@@ -242,7 +242,7 @@ export default function PlaceDetailsCard({
             <span className="text-emerald-600 dark:text-emerald-400 font-medium">Same time as your location</span>
           ) : (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E85D4E]/10 dark:bg-[#E85D4E]/15 text-[#E85D4E] dark:text-rose-400 font-semibold text-[11px]">
-              {diffFromUser.aheadOrBehindText} ({diffFromUser.hoursPart}h {diffFromUser.minutesPart}m {diffFromUser.isAhead ? "ahead" : "behind"})
+              {diffFromUser.aheadOrBehindText}
             </span>
           )}
         </div>

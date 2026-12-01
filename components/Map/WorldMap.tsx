@@ -220,7 +220,10 @@ export default function WorldMap({
     }
   }, [userTimezone, userPlace, placeA, placeB, onSelectPlace]);
 
-  // 1. Initialize Leaflet Map
+  const updateLabelsRef = useRef<() => void>(() => {});
+  updateLabelsRef.current = updateLabels;
+
+  // 1. Initialize Leaflet Map (runs once on mount)
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
@@ -263,20 +266,25 @@ export default function WorldMap({
 
     // Listen to zoom and move events for label updates
     map.on("zoomend moveend", () => {
-      updateLabels();
+      updateLabelsRef.current();
     });
 
     // Initial label load
-    updateLabels();
+    updateLabelsRef.current();
 
     setMapReady(map);
 
     return () => {
       setMapReady(null);
+      terminatorLayerRef.current = null;
+      nightLightsGroupRef.current = null;
+      labelsGroupRef.current = null;
+      markersGroupRef.current = null;
+      flightPathLayerRef.current = null;
       map.remove();
       mapInstanceRef.current = null;
     };
-  }, [updateLabels]);
+  }, []);
 
   // 2. Terminator & Night Lights updates every minute and on time-travel scrub
   useEffect(() => {
@@ -284,7 +292,14 @@ export default function WorldMap({
     if (!map) return;
 
     function updateDayNight() {
-      if (!map) return;
+      if (
+        !map ||
+        mapInstanceRef.current !== map ||
+        !map.getContainer() ||
+        !map.getPane("overlayPane")
+      ) {
+        return;
+      }
       const offsetMs = timeOffsetMinutes * 60000;
       const targetDate = new Date(Date.now() + offsetMs);
       const targetDt = DateTime.fromJSDate(targetDate);
@@ -317,47 +332,50 @@ export default function WorldMap({
 
         prominentCities.forEach((city) => {
           const isDay = isCoordinateDaytime(city.lat, city.lng, targetDt);
-          if (!isDay) {
-            [-360, 0, 360].forEach((offset) => {
-              const lightMarker = L.circleMarker([city.lat, city.lng + offset], {
-                radius: city.population > 3000000 ? 3 : 2,
-                fillColor: "#fde047",
-                fillOpacity: 0.85,
-                color: "#fbbf24",
-                weight: 1,
-                opacity: 0.6,
-                className: "night-city-dot cursor-pointer",
-              });
-
-              lightMarker.on("click", (e) => {
-                L.DomEvent.stopPropagation(e);
-                if (onSelectPlace) {
-                  const placeObj: Place = {
-                    id: `city-${city.slug}`,
-                    name: city.name,
-                    slug: city.slug,
-                    type: "city",
-                    countryName: city.country,
-                    countrySlug: city.countrySlug,
-                    countryIso: city.countryIso,
-                    lat: city.lat,
-                    lng: city.lng,
-                    timezone: city.timezone,
-                    population: city.population,
-                  };
-                  onSelectPlace(placeObj);
-                }
-              });
-
-              nightLightsGroupRef.current?.addLayer(lightMarker);
+          [-360, 0, 360].forEach((offset) => {
+            const lightMarker = L.circleMarker([city.lat, city.lng + offset], {
+              radius: city.population > 3000000 ? 3.5 : 2.5,
+              fillColor: isDay ? "#facc15" : "#fde047",
+              fillOpacity: isDay ? 0.78 : 0.9,
+              color: isDay ? "#ca8a04" : "#fbbf24",
+              weight: 1,
+              opacity: isDay ? 0.65 : 0.75,
+              className: isDay ? "cursor-pointer" : "night-city-dot cursor-pointer",
             });
-          }
+
+            lightMarker.on("click", (e) => {
+              L.DomEvent.stopPropagation(e);
+              if (onSelectPlace) {
+                const placeObj: Place = {
+                  id: `city-${city.slug}`,
+                  name: city.name,
+                  slug: city.slug,
+                  type: "city",
+                  countryName: city.country,
+                  countrySlug: city.countrySlug,
+                  countryIso: city.countryIso,
+                  lat: city.lat,
+                  lng: city.lng,
+                  timezone: city.timezone,
+                  population: city.population,
+                };
+                onSelectPlace(placeObj);
+              }
+            });
+
+            nightLightsGroupRef.current?.addLayer(lightMarker);
+          });
         });
       }
     }
 
-    updateDayNight();
-    updateLabels();
+    let cancelled = false;
+    map.whenReady(() => {
+      if (!cancelled) {
+        updateDayNight();
+        updateLabels();
+      }
+    });
 
     const interval = setInterval(() => {
       updateDayNight();
@@ -365,6 +383,7 @@ export default function WorldMap({
     }, 60000);
 
     return () => {
+      cancelled = true;
       clearInterval(interval);
     };
   }, [mapReady, prominentCities, onSelectPlace, updateLabels, timeOffsetMinutes]);

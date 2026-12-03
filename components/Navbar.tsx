@@ -23,6 +23,7 @@ import {
   Globe,
   Info,
   PhoneCall,
+  BookOpen,
 } from "lucide-react";
 
 function getPlaceTime(tz: string): string {
@@ -606,6 +607,18 @@ export default function Navbar() {
                         </div>
                       </Link>
                       <Link
+                        href="/guides"
+                        role="menuitem"
+                        onClick={() => setToolsMenuOpen(false)}
+                        className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-white/10 hover:text-[#E85D4E] transition-colors"
+                      >
+                        <BookOpen className="w-4 h-4 text-[#E85D4E] shrink-0" />
+                        <div>
+                          <div className="font-semibold text-neutral-900 dark:text-white">Guides</div>
+                          <div className="text-[11px] text-neutral-400">UTC, DST &amp; time zone guides</div>
+                        </div>
+                      </Link>
+                      <Link
                         href="/about"
                         role="menuitem"
                         onClick={() => setToolsMenuOpen(false)}
@@ -823,6 +836,20 @@ export default function Navbar() {
                 <div>
                   <div className="font-semibold text-neutral-900 dark:text-white">Jet lag</div>
                   <div className="text-xs text-neutral-400">Flight sleep &amp; circadian schedule</div>
+                </div>
+              </Link>
+
+              <Link
+                href="/guides"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3.5 py-3 rounded-2xl hover:bg-neutral-100 dark:hover:bg-white/5 text-neutral-800 dark:text-neutral-200 transition-colors"
+              >
+                <BookOpen className="w-5 h-5 text-[#E85D4E] shrink-0" />
+                <div>
+                  <div className="font-semibold text-neutral-900 dark:text-white">
+                    Guides
+                  </div>
+                  <div className="text-xs text-neutral-400">UTC, DST &amp; time zone guides</div>
                 </div>
               </Link>
 

@@ -201,6 +201,19 @@ export default function HomePage() {
                 </div>
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E85D4E] group-hover:translate-x-0.5 transition-all" />
               </Link>
+
+              <Link
+                href="/guides"
+                className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 hover:border-[#E85D4E] transition-all flex items-center justify-between group"
+              >
+                <div>
+                  <div className="text-xs font-semibold text-neutral-900 dark:text-white group-hover:text-[#E85D4E] transition-colors">
+                    Time Zone Guides
+                  </div>
+                  <div className="text-[11px] text-neutral-500">UTC, GMT, DST &amp; 30m Offsets</div>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E85D4E] group-hover:translate-x-0.5 transition-all" />
+              </Link>
             </div>
           </div>
         </div>

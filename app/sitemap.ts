@@ -3,6 +3,7 @@ import { siteConfig } from '@/lib/config';
 import { getCountries, getPopularPairs } from '@/lib/places';
 import { getAllAbbreviationPairs } from '@/lib/abbreviations';
 import { getConfirmedEvents, TARGET_VIEWER_COUNTRIES } from '@/lib/sports';
+import { getAllGuides } from '@/lib/guides';
 import top300Cities from '@/data/top300Cities.json';
 
 export function getActiveWave(): number {
@@ -46,6 +47,13 @@ export default async function sitemap({ id }: { id: string }): Promise<MetadataR
 
   // 1. Core & Hub Pages
   if (id === 'core') {
+    const guides = getAllGuides().map((g) => ({
+      url: `${baseUrl}/guides/${g.slug}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    }));
+
     return [
       { url: baseUrl, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
       { url: `${baseUrl}/all-corridors`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
@@ -55,6 +63,8 @@ export default async function sitemap({ id }: { id: string }): Promise<MetadataR
       { url: `${baseUrl}/shift-converter`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
       { url: `${baseUrl}/jet-lag-calculator`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
       { url: `${baseUrl}/sports`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
+      { url: `${baseUrl}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+      ...guides,
       { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
       { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
       { url: `${baseUrl}/privacy-policy`, lastModified: now, changeFrequency: 'monthly', priority: 0.4 },

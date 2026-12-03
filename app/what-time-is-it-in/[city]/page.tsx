@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { city: citySlug } = await params;
   const place = getPlaceBySlug(citySlug);
   if (!place || place.type !== 'city') {
-    return { title: 'City Time Not Found | TimeBridge' };
+    return { title: 'City Time Not Found | Dayline' };
   }
 
   const report = generateCityTimeReport(place);

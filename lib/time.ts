@@ -553,3 +553,107 @@ export function generate24HourTable(
 
   return result;
 }
+
+export interface MonthlyOffsetEntry {
+  monthIndex: number; // 1..12
+  monthShort: string; // Jan..Dec
+  diffMinutes: number;
+  diffLabel: string;  // e.g. "+11h", "+12h", "+13h", "+5h 30m"
+  isCurrentMonth: boolean;
+}
+
+export interface AnnualSwingEvent {
+  dateLabel: string; // e.g. "Mar 14, 2027"
+  fromLabel: string;
+  toLabel: string;
+}
+
+export interface AnnualTimeDifferenceProfile {
+  year: number;
+  isConstantYearRound: boolean;
+  minDiffMinutes: number;
+  maxDiffMinutes: number;
+  minDiffLabel: string;
+  maxDiffLabel: string;
+  months: MonthlyOffsetEntry[];
+  swings: AnnualSwingEvent[];
+}
+
+function formatSignedDiffShort(diffMinutes: number): string {
+  if (diffMinutes === 0) return "0h";
+  const sign = diffMinutes > 0 ? "+" : "-";
+  const abs = Math.abs(diffMinutes);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return m > 0 ? `${sign}${h}h ${m}m` : `${sign}${h}h`;
+}
+
+/**
+ * Computes the 12-month time difference profile and exact DST transition dates
+ * between two IANA time zones for a given calendar year.
+ */
+export function getAnnualTimeDifferenceProfile(
+  fromZone: string,
+  toZone: string,
+  referenceDate: DateTime = DateTime.now()
+): AnnualTimeDifferenceProfile {
+  const year = referenceDate.year;
+  const currentMonth = referenceDate.month;
+  const months: MonthlyOffsetEntry[] = [];
+
+  for (let m = 1; m <= 12; m++) {
+    const sampleUtc = DateTime.utc(year, m, 15, 12, 0, 0);
+    const dFrom = sampleUtc.setZone(fromZone);
+    const dTo = sampleUtc.setZone(toZone);
+    const diffMinutes = (dTo.isValid ? dTo.offset : 0) - (dFrom.isValid ? dFrom.offset : 0);
+    months.push({
+      monthIndex: m,
+      monthShort: sampleUtc.toFormat("LLL"),
+      diffMinutes,
+      diffLabel: formatSignedDiffShort(diffMinutes),
+      isCurrentMonth: m === currentMonth,
+    });
+  }
+
+  // Scan day-by-day across the year to catch exact DST mismatch & swing dates
+  const swings: AnnualSwingEvent[] = [];
+  let minDiff = Infinity;
+  let maxDiff = -Infinity;
+  let prevDiff: number | null = null;
+
+  const startOfYear = DateTime.utc(year, 1, 1, 12, 0, 0);
+  const daysInYear = startOfYear.daysInYear;
+
+  for (let d = 0; d < daysInYear; d++) {
+    const cursor = startOfYear.plus({ days: d });
+    const dFrom = cursor.setZone(fromZone);
+    const dTo = cursor.setZone(toZone);
+    const diff = (dTo.isValid ? dTo.offset : 0) - (dFrom.isValid ? dFrom.offset : 0);
+
+    if (diff < minDiff) minDiff = diff;
+    if (diff > maxDiff) maxDiff = diff;
+
+    if (prevDiff !== null && diff !== prevDiff) {
+      swings.push({
+        dateLabel: cursor.toFormat("LLL d, yyyy"),
+        fromLabel: formatSignedDiffShort(prevDiff),
+        toLabel: formatSignedDiffShort(diff),
+      });
+    }
+    prevDiff = diff;
+  }
+
+  if (minDiff === Infinity) minDiff = 0;
+  if (maxDiff === -Infinity) maxDiff = 0;
+
+  return {
+    year,
+    isConstantYearRound: minDiff === maxDiff,
+    minDiffMinutes: minDiff,
+    maxDiffMinutes: maxDiff,
+    minDiffLabel: formatSignedDiffShort(minDiff),
+    maxDiffLabel: formatSignedDiffShort(maxDiff),
+    months,
+    swings,
+  };
+}

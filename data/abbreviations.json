@@ -11,12 +11,36 @@
     "ambiguityWarning": "EST strictly refers to North American Eastern Standard Time (UTC-5). It should not be confused with AEST (Australian Eastern Standard Time, UTC+10).",
     "whenObserved": "First Sunday in November to second Sunday in March",
     "majorCities": [
-      { "name": "New York", "country": "United States", "timezone": "America/New_York" },
-      { "name": "Toronto", "country": "Canada", "timezone": "America/Toronto" },
-      { "name": "Miami", "country": "United States", "timezone": "America/New_York" },
-      { "name": "Atlanta", "country": "United States", "timezone": "America/New_York" },
-      { "name": "Boston", "country": "United States", "timezone": "America/New_York" },
-      { "name": "Washington, D.C.", "country": "United States", "timezone": "America/New_York" }
+      {
+        "name": "New York",
+        "country": "United States",
+        "timezone": "America/New_York"
+      },
+      {
+        "name": "Toronto",
+        "country": "Canada",
+        "timezone": "America/Toronto"
+      },
+      {
+        "name": "Miami",
+        "country": "United States",
+        "timezone": "America/New_York"
+      },
+      {
+        "name": "Atlanta",
+        "country": "United States",
+        "timezone": "America/New_York"
+      },
+      {
+        "name": "Boston",
+        "country": "United States",
+        "timezone": "America/New_York"
+      },
+      {
+        "name": "Washington, D.C.",
+        "country": "United States",
+        "timezone": "America/New_York"
+      }
     ]
   },
   {
@@ -31,11 +55,31 @@
     "ambiguityWarning": "EDT is used exclusively in the Eastern United States, parts of Eastern Canada, and the Caribbean during summer.",
     "whenObserved": "Second Sunday in March to first Sunday in November",
     "majorCities": [
-      { "name": "New York", "country": "United States", "timezone": "America/New_York" },
-      { "name": "Toronto", "country": "Canada", "timezone": "America/Toronto" },
-      { "name": "Miami", "country": "United States", "timezone": "America/New_York" },
-      { "name": "Montreal", "country": "Canada", "timezone": "America/Toronto" },
-      { "name": "Philadelphia", "country": "United States", "timezone": "America/New_York" }
+      {
+        "name": "New York",
+        "country": "United States",
+        "timezone": "America/New_York"
+      },
+      {
+        "name": "Toronto",
+        "country": "Canada",
+        "timezone": "America/Toronto"
+      },
+      {
+        "name": "Miami",
+        "country": "United States",
+        "timezone": "America/New_York"
+      },
+      {
+        "name": "Montreal",
+        "country": "Canada",
+        "timezone": "America/Toronto"
+      },
+      {
+        "name": "Philadelphia",
+        "country": "United States",
+        "timezone": "America/New_York"
+      }
     ]
   },
   {
@@ -50,12 +94,36 @@
     "ambiguityWarning": "CST is heavily ambiguous: it can mean North American Central Standard Time (UTC-6), China Standard Time (UTC+8, no DST), or Cuba Standard Time (UTC-5). This converter defaults to North American Central Standard Time.",
     "whenObserved": "First Sunday in November to second Sunday in March (North America)",
     "majorCities": [
-      { "name": "Chicago", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "Dallas", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "Houston", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "Austin", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "Minneapolis", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "Mexico City", "country": "Mexico", "timezone": "America/Mexico_City" }
+      {
+        "name": "Chicago",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "Dallas",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "Houston",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "Austin",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "Minneapolis",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "Mexico City",
+        "country": "Mexico",
+        "timezone": "America/Mexico_City"
+      }
     ]
   },
   {
@@ -70,10 +138,26 @@
     "ambiguityWarning": "CDT refers to North American Central Daylight Time (UTC-5) or Cuba Daylight Time (UTC-4).",
     "whenObserved": "Second Sunday in March to first Sunday in November",
     "majorCities": [
-      { "name": "Chicago", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "Houston", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "Dallas", "country": "United States", "timezone": "America/Chicago" },
-      { "name": "San Antonio", "country": "United States", "timezone": "America/Chicago" }
+      {
+        "name": "Chicago",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "Houston",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "Dallas",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      },
+      {
+        "name": "San Antonio",
+        "country": "United States",
+        "timezone": "America/Chicago"
+      }
     ]
   },
   {
@@ -88,12 +172,36 @@
     "ambiguityWarning": "PST refers to North American Pacific Standard Time (UTC-8). Do not confuse with Pakistan Standard Time (PKT, UTC+5) or Philippine Standard Time (PHT, UTC+8).",
     "whenObserved": "First Sunday in November to second Sunday in March",
     "majorCities": [
-      { "name": "Los Angeles", "country": "United States", "timezone": "America/Los_Angeles" },
-      { "name": "San Francisco", "country": "United States", "timezone": "America/Los_Angeles" },
-      { "name": "Seattle", "country": "United States", "timezone": "America/Los_Angeles" },
-      { "name": "Vancouver", "country": "Canada", "timezone": "America/Vancouver" },
-      { "name": "Las Vegas", "country": "United States", "timezone": "America/Los_Angeles" },
-      { "name": "San Diego", "country": "United States", "timezone": "America/Los_Angeles" }
+      {
+        "name": "Los Angeles",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      },
+      {
+        "name": "San Francisco",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      },
+      {
+        "name": "Seattle",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      },
+      {
+        "name": "Vancouver",
+        "country": "Canada",
+        "timezone": "America/Vancouver"
+      },
+      {
+        "name": "Las Vegas",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      },
+      {
+        "name": "San Diego",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      }
     ]
   },
   {
@@ -108,10 +216,26 @@
     "ambiguityWarning": "PDT refers to North American Pacific Daylight Time (UTC-7).",
     "whenObserved": "Second Sunday in March to first Sunday in November",
     "majorCities": [
-      { "name": "Los Angeles", "country": "United States", "timezone": "America/Los_Angeles" },
-      { "name": "San Francisco", "country": "United States", "timezone": "America/Los_Angeles" },
-      { "name": "Seattle", "country": "United States", "timezone": "America/Los_Angeles" },
-      { "name": "Vancouver", "country": "Canada", "timezone": "America/Vancouver" }
+      {
+        "name": "Los Angeles",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      },
+      {
+        "name": "San Francisco",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      },
+      {
+        "name": "Seattle",
+        "country": "United States",
+        "timezone": "America/Los_Angeles"
+      },
+      {
+        "name": "Vancouver",
+        "country": "Canada",
+        "timezone": "America/Vancouver"
+      }
     ]
   },
   {
@@ -126,10 +250,26 @@
     "ambiguityWarning": "Note that Phoenix, Arizona remains on MST (UTC-7) all year, while Denver shifts between MST (UTC-7) and MDT (UTC-6).",
     "whenObserved": "First Sunday in November to second Sunday in March (except Arizona which is year-round)",
     "majorCities": [
-      { "name": "Denver", "country": "United States", "timezone": "America/Denver" },
-      { "name": "Phoenix", "country": "United States", "timezone": "America/Phoenix" },
-      { "name": "Salt Lake City", "country": "United States", "timezone": "America/Denver" },
-      { "name": "Calgary", "country": "Canada", "timezone": "America/Edmonton" }
+      {
+        "name": "Denver",
+        "country": "United States",
+        "timezone": "America/Denver"
+      },
+      {
+        "name": "Phoenix",
+        "country": "United States",
+        "timezone": "America/Phoenix"
+      },
+      {
+        "name": "Salt Lake City",
+        "country": "United States",
+        "timezone": "America/Denver"
+      },
+      {
+        "name": "Calgary",
+        "country": "Canada",
+        "timezone": "America/Edmonton"
+      }
     ]
   },
   {
@@ -144,9 +284,21 @@
     "ambiguityWarning": "MDT is UTC-6, identical in offset to CST in winter.",
     "whenObserved": "Second Sunday in March to first Sunday in November",
     "majorCities": [
-      { "name": "Denver", "country": "United States", "timezone": "America/Denver" },
-      { "name": "Salt Lake City", "country": "United States", "timezone": "America/Denver" },
-      { "name": "Calgary", "country": "Canada", "timezone": "America/Edmonton" }
+      {
+        "name": "Denver",
+        "country": "United States",
+        "timezone": "America/Denver"
+      },
+      {
+        "name": "Salt Lake City",
+        "country": "United States",
+        "timezone": "America/Denver"
+      },
+      {
+        "name": "Calgary",
+        "country": "Canada",
+        "timezone": "America/Edmonton"
+      }
     ]
   },
   {
@@ -160,12 +312,36 @@
     "ambiguityWarning": "IST is ambiguous: it can mean India Standard Time (UTC+5:30), Irish Standard Time (UTC+1, summer), or Israel Standard Time (UTC+2, winter). This tool calculates India Standard Time.",
     "whenObserved": "All year round (Permanent UTC+05:30)",
     "majorCities": [
-      { "name": "Mumbai", "country": "India", "timezone": "Asia/Kolkata" },
-      { "name": "Delhi", "country": "India", "timezone": "Asia/Kolkata" },
-      { "name": "Bengaluru", "country": "India", "timezone": "Asia/Kolkata" },
-      { "name": "Hyderabad", "country": "India", "timezone": "Asia/Kolkata" },
-      { "name": "Chennai", "country": "India", "timezone": "Asia/Kolkata" },
-      { "name": "Kolkata", "country": "India", "timezone": "Asia/Kolkata" }
+      {
+        "name": "Mumbai",
+        "country": "India",
+        "timezone": "Asia/Kolkata"
+      },
+      {
+        "name": "Delhi",
+        "country": "India",
+        "timezone": "Asia/Kolkata"
+      },
+      {
+        "name": "Bengaluru",
+        "country": "India",
+        "timezone": "Asia/Kolkata"
+      },
+      {
+        "name": "Hyderabad",
+        "country": "India",
+        "timezone": "Asia/Kolkata"
+      },
+      {
+        "name": "Chennai",
+        "country": "India",
+        "timezone": "Asia/Kolkata"
+      },
+      {
+        "name": "Kolkata",
+        "country": "India",
+        "timezone": "Asia/Kolkata"
+      }
     ]
   },
   {
@@ -180,11 +356,31 @@
     "ambiguityWarning": "GMT is often treated synonymously with UTC (Universal Coordinated Time) because both share UTC+0. However, GMT is a time zone while UTC is a precise scientific time standard.",
     "whenObserved": "Last Sunday in October to last Sunday in March (UK/Ireland); Year-round in Iceland and Ghana",
     "majorCities": [
-      { "name": "London", "country": "United Kingdom", "timezone": "Europe/London" },
-      { "name": "Dublin", "country": "Ireland", "timezone": "Europe/Dublin" },
-      { "name": "Lisbon", "country": "Portugal", "timezone": "Europe/Lisbon" },
-      { "name": "Reykjavik", "country": "Iceland", "timezone": "Atlantic/Reykjavik" },
-      { "name": "Accra", "country": "Ghana", "timezone": "Africa/Accra" }
+      {
+        "name": "London",
+        "country": "United Kingdom",
+        "timezone": "Europe/London"
+      },
+      {
+        "name": "Dublin",
+        "country": "Ireland",
+        "timezone": "Europe/Dublin"
+      },
+      {
+        "name": "Lisbon",
+        "country": "Portugal",
+        "timezone": "Europe/Lisbon"
+      },
+      {
+        "name": "Reykjavik",
+        "country": "Iceland",
+        "timezone": "Atlantic/Reykjavik"
+      },
+      {
+        "name": "Accra",
+        "country": "Ghana",
+        "timezone": "Africa/Accra"
+      }
     ]
   },
   {
@@ -199,11 +395,31 @@
     "ambiguityWarning": "BST in this tool refers to British Summer Time (UTC+1). In other regions, BST can mean Bangladesh Standard Time (UTC+6) or Bougainville Standard Time (UTC+11).",
     "whenObserved": "Last Sunday in March to last Sunday in October",
     "majorCities": [
-      { "name": "London", "country": "United Kingdom", "timezone": "Europe/London" },
-      { "name": "Manchester", "country": "United Kingdom", "timezone": "Europe/London" },
-      { "name": "Edinburgh", "country": "United Kingdom", "timezone": "Europe/London" },
-      { "name": "Birmingham", "country": "United Kingdom", "timezone": "Europe/London" },
-      { "name": "Glasgow", "country": "United Kingdom", "timezone": "Europe/London" }
+      {
+        "name": "London",
+        "country": "United Kingdom",
+        "timezone": "Europe/London"
+      },
+      {
+        "name": "Manchester",
+        "country": "United Kingdom",
+        "timezone": "Europe/London"
+      },
+      {
+        "name": "Edinburgh",
+        "country": "United Kingdom",
+        "timezone": "Europe/London"
+      },
+      {
+        "name": "Birmingham",
+        "country": "United Kingdom",
+        "timezone": "Europe/London"
+      },
+      {
+        "name": "Glasgow",
+        "country": "United Kingdom",
+        "timezone": "Europe/London"
+      }
     ]
   },
   {
@@ -217,8 +433,16 @@
     "ambiguityWarning": "UTC is the global reference standard. It is identical in clock time to GMT during winter, but has no seasonal variations.",
     "whenObserved": "All year round (Permanent UTC+00:00)",
     "majorCities": [
-      { "name": "Universal Reference", "country": "Worldwide", "timezone": "UTC" },
-      { "name": "Reykjavik", "country": "Iceland", "timezone": "Atlantic/Reykjavik" }
+      {
+        "name": "Universal Reference",
+        "country": "Worldwide",
+        "timezone": "UTC"
+      },
+      {
+        "name": "Reykjavik",
+        "country": "Iceland",
+        "timezone": "Atlantic/Reykjavik"
+      }
     ]
   },
   {
@@ -233,11 +457,31 @@
     "ambiguityWarning": "Observed by over 30 European countries during winter months.",
     "whenObserved": "Last Sunday in October to last Sunday in March",
     "majorCities": [
-      { "name": "Paris", "country": "France", "timezone": "Europe/Paris" },
-      { "name": "Berlin", "country": "Germany", "timezone": "Europe/Berlin" },
-      { "name": "Rome", "country": "Italy", "timezone": "Europe/Rome" },
-      { "name": "Madrid", "country": "Spain", "timezone": "Europe/Madrid" },
-      { "name": "Amsterdam", "country": "Netherlands", "timezone": "Europe/Amsterdam" }
+      {
+        "name": "Paris",
+        "country": "France",
+        "timezone": "Europe/Paris"
+      },
+      {
+        "name": "Berlin",
+        "country": "Germany",
+        "timezone": "Europe/Berlin"
+      },
+      {
+        "name": "Rome",
+        "country": "Italy",
+        "timezone": "Europe/Rome"
+      },
+      {
+        "name": "Madrid",
+        "country": "Spain",
+        "timezone": "Europe/Madrid"
+      },
+      {
+        "name": "Amsterdam",
+        "country": "Netherlands",
+        "timezone": "Europe/Amsterdam"
+      }
     ]
   },
   {
@@ -252,11 +496,31 @@
     "ambiguityWarning": "CEST shares UTC+2 offset with Eastern European Time (EET) and Central Africa Time (CAT).",
     "whenObserved": "Last Sunday in March to last Sunday in October",
     "majorCities": [
-      { "name": "Paris", "country": "France", "timezone": "Europe/Paris" },
-      { "name": "Berlin", "country": "Germany", "timezone": "Europe/Berlin" },
-      { "name": "Rome", "country": "Italy", "timezone": "Europe/Rome" },
-      { "name": "Madrid", "country": "Spain", "timezone": "Europe/Madrid" },
-      { "name": "Vienna", "country": "Austria", "timezone": "Europe/Vienna" }
+      {
+        "name": "Paris",
+        "country": "France",
+        "timezone": "Europe/Paris"
+      },
+      {
+        "name": "Berlin",
+        "country": "Germany",
+        "timezone": "Europe/Berlin"
+      },
+      {
+        "name": "Rome",
+        "country": "Italy",
+        "timezone": "Europe/Rome"
+      },
+      {
+        "name": "Madrid",
+        "country": "Spain",
+        "timezone": "Europe/Madrid"
+      },
+      {
+        "name": "Vienna",
+        "country": "Austria",
+        "timezone": "Europe/Vienna"
+      }
     ]
   },
   {
@@ -271,10 +535,26 @@
     "ambiguityWarning": "AEST (UTC+10) should not be confused with North American EST (UTC-5).",
     "whenObserved": "First Sunday in April to first Sunday in October (NSW/VIC); Year-round in Queensland",
     "majorCities": [
-      { "name": "Sydney", "country": "Australia", "timezone": "Australia/Sydney" },
-      { "name": "Melbourne", "country": "Australia", "timezone": "Australia/Melbourne" },
-      { "name": "Brisbane", "country": "Australia", "timezone": "Australia/Brisbane" },
-      { "name": "Canberra", "country": "Australia", "timezone": "Australia/Sydney" }
+      {
+        "name": "Sydney",
+        "country": "Australia",
+        "timezone": "Australia/Sydney"
+      },
+      {
+        "name": "Melbourne",
+        "country": "Australia",
+        "timezone": "Australia/Melbourne"
+      },
+      {
+        "name": "Brisbane",
+        "country": "Australia",
+        "timezone": "Australia/Brisbane"
+      },
+      {
+        "name": "Canberra",
+        "country": "Australia",
+        "timezone": "Australia/Sydney"
+      }
     ]
   },
   {
@@ -289,10 +569,26 @@
     "ambiguityWarning": "AEDT (UTC+11) is 16 hours ahead of US Eastern Standard Time and 5 hours 30 minutes ahead of India.",
     "whenObserved": "First Sunday in October to first Sunday in April",
     "majorCities": [
-      { "name": "Sydney", "country": "Australia", "timezone": "Australia/Sydney" },
-      { "name": "Melbourne", "country": "Australia", "timezone": "Australia/Melbourne" },
-      { "name": "Hobart", "country": "Australia", "timezone": "Australia/Hobart" },
-      { "name": "Canberra", "country": "Australia", "timezone": "Australia/Sydney" }
+      {
+        "name": "Sydney",
+        "country": "Australia",
+        "timezone": "Australia/Sydney"
+      },
+      {
+        "name": "Melbourne",
+        "country": "Australia",
+        "timezone": "Australia/Melbourne"
+      },
+      {
+        "name": "Hobart",
+        "country": "Australia",
+        "timezone": "Australia/Hobart"
+      },
+      {
+        "name": "Canberra",
+        "country": "Australia",
+        "timezone": "Australia/Sydney"
+      }
     ]
   },
   {
@@ -307,8 +603,16 @@
     "ambiguityWarning": "South Australia switches to ACDT (UTC+10:30) in summer, while Darwin stays on ACST (UTC+9:30) year-round.",
     "whenObserved": "First Sunday in April to first Sunday in October (Adelaide); Year-round in Darwin",
     "majorCities": [
-      { "name": "Adelaide", "country": "Australia", "timezone": "Australia/Adelaide" },
-      { "name": "Darwin", "country": "Australia", "timezone": "Australia/Darwin" }
+      {
+        "name": "Adelaide",
+        "country": "Australia",
+        "timezone": "Australia/Adelaide"
+      },
+      {
+        "name": "Darwin",
+        "country": "Australia",
+        "timezone": "Australia/Darwin"
+      }
     ]
   },
   {
@@ -323,7 +627,11 @@
     "ambiguityWarning": "ACDT is exactly 5 hours ahead of India Standard Time (UTC+5:30).",
     "whenObserved": "First Sunday in October to first Sunday in April",
     "majorCities": [
-      { "name": "Adelaide", "country": "Australia", "timezone": "Australia/Adelaide" }
+      {
+        "name": "Adelaide",
+        "country": "Australia",
+        "timezone": "Australia/Adelaide"
+      }
     ]
   },
   {
@@ -337,7 +645,11 @@
     "ambiguityWarning": "AWST shares the UTC+8 offset with Singapore (SGT), Hong Kong (HKT), and China (CST).",
     "whenObserved": "All year round (Permanent UTC+08:00)",
     "majorCities": [
-      { "name": "Perth", "country": "Australia", "timezone": "Australia/Perth" }
+      {
+        "name": "Perth",
+        "country": "Australia",
+        "timezone": "Australia/Perth"
+      }
     ]
   },
   {
@@ -351,10 +663,26 @@
     "ambiguityWarning": "JST is shared in offset with Korean Standard Time (KST, UTC+9).",
     "whenObserved": "All year round (Permanent UTC+09:00)",
     "majorCities": [
-      { "name": "Tokyo", "country": "Japan", "timezone": "Asia/Tokyo" },
-      { "name": "Osaka", "country": "Japan", "timezone": "Asia/Tokyo" },
-      { "name": "Kyoto", "country": "Japan", "timezone": "Asia/Tokyo" },
-      { "name": "Yokohama", "country": "Japan", "timezone": "Asia/Tokyo" }
+      {
+        "name": "Tokyo",
+        "country": "Japan",
+        "timezone": "Asia/Tokyo"
+      },
+      {
+        "name": "Osaka",
+        "country": "Japan",
+        "timezone": "Asia/Tokyo"
+      },
+      {
+        "name": "Kyoto",
+        "country": "Japan",
+        "timezone": "Asia/Tokyo"
+      },
+      {
+        "name": "Yokohama",
+        "country": "Japan",
+        "timezone": "Asia/Tokyo"
+      }
     ]
   },
   {
@@ -368,7 +696,11 @@
     "ambiguityWarning": "SGT is 2 hours and 30 minutes ahead of India Standard Time (IST) year-round.",
     "whenObserved": "All year round (Permanent UTC+08:00)",
     "majorCities": [
-      { "name": "Singapore", "country": "Singapore", "timezone": "Asia/Singapore" }
+      {
+        "name": "Singapore",
+        "country": "Singapore",
+        "timezone": "Asia/Singapore"
+      }
     ]
   },
   {
@@ -382,9 +714,79 @@
     "ambiguityWarning": "GST can sometimes be confused with Greenwich Standard Time. In this context, GST refers to the Gulf Standard Time observed in UAE and Oman.",
     "whenObserved": "All year round (Permanent UTC+04:00)",
     "majorCities": [
-      { "name": "Dubai", "country": "United Arab Emirates", "timezone": "Asia/Dubai" },
-      { "name": "Abu Dhabi", "country": "United Arab Emirates", "timezone": "Asia/Dubai" },
-      { "name": "Muscat", "country": "Oman", "timezone": "Asia/Muscat" }
+      {
+        "name": "Dubai",
+        "country": "United Arab Emirates",
+        "timezone": "Asia/Dubai"
+      },
+      {
+        "name": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "timezone": "Asia/Dubai"
+      },
+      {
+        "name": "Muscat",
+        "country": "Oman",
+        "timezone": "Asia/Muscat"
+      }
+    ]
+  },
+  {
+    "code": "NZST",
+    "name": "New Zealand Standard Time",
+    "defaultIana": "Pacific/Auckland",
+    "type": "standard",
+    "standardOffset": "UTC+12:00",
+    "daylightOffset": "UTC+13:00",
+    "daylightPartner": "NZDT",
+    "seasonalWarning": "New Zealand Standard Time (NZST, UTC+12:00) is observed during the southern winter from the first Sunday in April to the last Sunday in September.",
+    "ambiguityWarning": "Chatham Islands observe CHAST (UTC+12:45) / CHADT (UTC+13:45), 45 minutes ahead of mainland New Zealand.",
+    "whenObserved": "Early April to late September",
+    "majorCities": [
+      {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "timezone": "Pacific/Auckland"
+      },
+      {
+        "name": "Wellington",
+        "country": "New Zealand",
+        "timezone": "Pacific/Auckland"
+      },
+      {
+        "name": "Christchurch",
+        "country": "New Zealand",
+        "timezone": "Pacific/Auckland"
+      }
+    ]
+  },
+  {
+    "code": "NZDT",
+    "name": "New Zealand Daylight Time",
+    "defaultIana": "Pacific/Auckland",
+    "type": "daylight",
+    "standardOffset": "UTC+12:00",
+    "daylightOffset": "UTC+13:00",
+    "standardPartner": "NZST",
+    "seasonalWarning": "New Zealand Daylight Time (NZDT, UTC+13:00) is observed during the southern summer from the last Sunday in September to the first Sunday in April.",
+    "ambiguityWarning": "Because New Zealand is in the Southern Hemisphere, NZDT coincides with Northern Hemisphere winter (EST/PST/GMT), creating the widest annual time difference.",
+    "whenObserved": "Late September to early April",
+    "majorCities": [
+      {
+        "name": "Auckland",
+        "country": "New Zealand",
+        "timezone": "Pacific/Auckland"
+      },
+      {
+        "name": "Wellington",
+        "country": "New Zealand",
+        "timezone": "Pacific/Auckland"
+      },
+      {
+        "name": "Christchurch",
+        "country": "New Zealand",
+        "timezone": "Pacific/Auckland"
+      }
     ]
   }
 ]

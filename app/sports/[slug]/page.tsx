@@ -48,11 +48,11 @@ function parseSportsSlug(slug: string): { eventSlug: string; countrySlug: string
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const parsed = parseSportsSlug(slug);
-  if (!parsed) return { title: 'Sports Event Time | TimeBridge' };
+  if (!parsed) return { title: 'Sports Event Time | Dayline' };
 
   const event = getEventBySlug(parsed.eventSlug);
   const country = getCountryBySlug(parsed.countrySlug);
-  if (!event || !country) return { title: 'Event Not Found | TimeBridge' };
+  if (!event || !country) return { title: 'Event Not Found | Dayline' };
 
   const isPast = isEventPast(event);
   const hasEvidence = Boolean(event.evidence?.found && event.evidence?.dateText && event.evidence?.pageUrl);

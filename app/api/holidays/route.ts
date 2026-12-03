@@ -28,7 +28,7 @@ export async function GET(request: NextRequest) {
       signal: controller.signal,
       next: { revalidate: 86400 }, // Cache 24 hours
       headers: {
-        "User-Agent": "TimeBridge-App/1.0",
+        "User-Agent": "Dayline-App/1.0",
       },
     });
 

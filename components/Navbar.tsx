@@ -325,7 +325,7 @@ export default function Navbar() {
               <Link
                 href="/"
                 className="flex items-center gap-2 sm:gap-2.5 min-h-[44px] py-1 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D4E] rounded-lg shrink-0"
-                aria-label="TimeBridge homepage"
+                aria-label="Dayline homepage"
               >
                 <span className="w-2.5 h-2.5 rounded-full bg-[#E85D4E] shadow-[0_0_8px_rgba(232,93,78,0.7)] group-hover:scale-125 transition-transform duration-300 shrink-0" />
                 <span className="font-semibold text-base sm:text-lg tracking-tight text-[#1c1c1c] dark:text-white group-hover:text-[#E85D4E] transition-colors">
@@ -903,7 +903,7 @@ export default function Navbar() {
                 <Info className="w-5 h-5 text-[#E85D4E] shrink-0" />
                 <div>
                   <div className="font-semibold text-neutral-900 dark:text-white">
-                    About TimeBridge
+                    About Dayline
                   </div>
                   <div className="text-xs text-neutral-400">Mission, data sources, and precision</div>
                 </div>

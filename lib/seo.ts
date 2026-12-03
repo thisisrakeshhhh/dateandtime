@@ -207,13 +207,13 @@ export function generatePairArticle(
   if (v6 === 0) {
     p6 = `Calculations for the ${shortA} to ${shortB} corridor are derived from the official IANA Time Zone Database (using identifiers ${placeA.timezone} and ${placeB.timezone}). This dynamic timekeeping engine accounts for municipal boundary definitions, national legislative changes, and seasonal daylight shifts, delivering minute-by-minute accuracy across historical, current, and future dates.${pairSuffix}`;
   } else if (v6 === 1) {
-    p6 = `All delta metrics and scheduling recommendations between ${shortA} and ${shortB} are powered by the authoritative IANA Olson database (zones ${placeA.timezone} and ${placeB.timezone}). By evaluating statutory changes and local daylight adjustments automatically, TimeBridge ensures enterprise-grade precision for global operations.${pairSuffix}`;
+    p6 = `All delta metrics and scheduling recommendations between ${shortA} and ${shortB} are powered by the authoritative IANA Olson database (zones ${placeA.timezone} and ${placeB.timezone}). By evaluating statutory changes and local daylight adjustments automatically, Dayline ensures enterprise-grade precision for global operations.${pairSuffix}`;
   } else if (v6 === 2) {
     p6 = `Time computations for ${shortA} and ${shortB} reference the global IANA time repository (${placeA.timezone} and ${placeB.timezone}). This dynamic calculation framework prevents scheduling oversights by accounting for leap intervals, municipal boundaries, and governmental daylight rules in real time.${pairSuffix}`;
   } else if (v6 === 3) {
-    p6 = `Operating from the canonical IANA database entries for ${placeA.timezone} and ${placeB.timezone}, TimeBridge maintains real-time offset accuracy between ${shortA} and ${shortB}. Cross-referencing official civil timekeeping rules ensures that international itineraries, conference invites, and enterprise workflows proceed without temporal ambiguity.${pairSuffix}`;
+    p6 = `Operating from the canonical IANA database entries for ${placeA.timezone} and ${placeB.timezone}, Dayline maintains real-time offset accuracy between ${shortA} and ${shortB}. Cross-referencing official civil timekeeping rules ensures that international itineraries, conference invites, and enterprise workflows proceed without temporal ambiguity.${pairSuffix}`;
   } else {
-    p6 = `Official IANA timezone data for ${shortA} (${placeA.timezone}) and ${shortB} (${placeB.timezone}) underpins every calculation on this page. By automatically factoring in statutory daylight mandates and municipal boundary alignments, TimeBridge guarantees reliable scheduling for international travelers and remote teams.${pairSuffix}`;
+    p6 = `Official IANA timezone data for ${shortA} (${placeA.timezone}) and ${shortB} (${placeB.timezone}) underpins every calculation on this page. By automatically factoring in statutory daylight mandates and municipal boundary alignments, Dayline guarantees reliable scheduling for international travelers and remote teams.${pairSuffix}`;
   }
 
   const paragraphs = [p1, p2, p3, p4, p5, p6];
@@ -306,7 +306,7 @@ export interface PageMetadataOptions {
 /**
  * Builds consistent SEO, canonical, and Open Graph metadata for pages.
  * Ensures og:url matches canonical, og:title matches page title, and
- * prevents brand duplication (e.g. avoids "| TimeBridge | TimeBridge").
+ * prevents brand duplication (e.g. avoids "| Dayline | Dayline").
  */
 export function buildPageMetadata({
   title,

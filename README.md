@@ -1,6 +1,6 @@
-# TimeBridge - World Time Difference, Day/Night Map & Best Time to Call
+# Dayline - World Time Difference, Day/Night Map & Best Time to Call
 
-**TimeBridge** is a modern, production-grade world time zone calculator, live solar terminator day/night visualizer, and international calling window coordinator. Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and deployable on **Cloudflare Workers** via `@opennextjs/cloudflare`.
+**Dayline** (`daylineclock.com`) is a world time zone calculator, live solar terminator day/night visualizer, 12-month DST swing chart, and international calling window coordinator. Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and deployed on **Cloudflare Workers** via `@opennextjs/cloudflare`.
 
 ---
 
@@ -26,15 +26,15 @@
    - Business overlap window (9:00 AM to 5:00 PM) for remote team syncs.
    - 24-hour hour-by-hour cross-reference table (*"When it is 9 AM in A, it is X in B"*).
 
-5. **Advanced Programmatic SEO & AdSense Readiness**:
-   - Statically generated pair routes (`/time-difference/[from]-to-[to]` and `/best-time-to-call/[to]-from-[from]`) for 200+ high-volume popular pairs.
-   - Country (`/country/[slug]`) and City (`/city/[slug]`) landing pages.
+5. **Programmatic SEO & AdSense Readiness**:
+   - Statically generated pair routes (`/time-difference/[from]-to-[to]`) with 12-month DST swing charts (`YearDifferenceStrip`) and canonicalized reverse/calling routes.
+   - Directory hubs (`/cities`, `/countries`, `/all-corridors`, `/converter`, `/guides`, `/sports`), plus 590 unique city clocks (`/what-time-is-it-in/[city]`), 198 country & DST pages (`/daylight-saving-time/[country]`), and 73 abbreviation converters (`/converter/[pair]`).
    - Plain server-rendered HTML fallbacks for crawlers without JavaScript.
    - Unique title, meta descriptions, Open Graph, and Twitter tags.
-   - `FAQPage` and `BreadcrumbList` JSON-LD schema markup.
+   - `Article`, `FAQPage`, and `BreadcrumbList` JSON-LD schema markup.
    - Configurable `<AdSlot />` with zero CLS layout placeholders, enabled via `NEXT_PUBLIC_ENABLE_ADS`.
    - AdSense-compliant `/about`, `/contact`, `/privacy-policy`, `/terms`, and `/public/ads.txt`.
-   - Auto-generated `sitemap.xml` and `robots.txt`.
+   - Segmented `sitemap/*.xml` (`INDEX_WAVE` controlled) and `robots.txt`.
 
 ---
 
@@ -142,10 +142,10 @@ All website branding, name, contact emails, and AdSense identifiers are controll
 
 ```typescript
 export const siteConfig = {
-  name: "TimeBridge", // Change website title here
-  domain: "timebridge.app",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://timebridge.app",
-  contactEmail: "support@timebridge.app",
+  name: "Dayline",
+  shortName: "Dayline",
+  siteUrl: getSiteUrl(), // Uses NEXT_PUBLIC_SITE_URL (e.g. https://daylineclock.com)
+  contactEmail: process.env.CONTACT_EMAIL || "", // e.g. hello@daylineclock.com
   ads: {
     enabled: process.env.NEXT_PUBLIC_ENABLE_ADS === "true", // Off by default
     client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT || "ca-pub-XXXXXXXXXXXXXXXX",
@@ -163,17 +163,14 @@ To enable AdSense ads:
 ## 🚀 Launch Checklist
 
 ### 1. Google Search Console Setup
-1. **Add Property**: Open [Google Search Console](https://search.google.com/search-console) and add a **Domain Property** (e.g. `timebridge.app`).
-2. **DNS Verification**: Copy the `google-site-verification` TXT token and add it to your DNS host.
-3. **Submit Sitemaps**: Submit the primary sitemap index and sub-sitemaps:
-   - `https://timebridge.app/sitemap.xml`
-   - `https://timebridge.app/sitemap/core.xml`
-   - `https://timebridge.app/sitemap/corridors.xml`
-   - `https://timebridge.app/sitemap/cities.xml`
-   - `https://timebridge.app/sitemap/countries.xml`
-   - `https://timebridge.app/sitemap/converters.xml`
-   - `https://timebridge.app/sitemap/shifts.xml`
-   - `https://timebridge.app/sitemap/sports.xml`
+1. **Add Property**: Open [Google Search Console](https://search.google.com/search-console) and add a **Domain Property** (e.g. `daylineclock.com`).
+2. **DNS Verification**: Copy the `google-site-verification` TXT token and add it to your Cloudflare DNS.
+3. **Submit Sitemaps**: Submit the sitemaps listed in `/robots.txt`:
+   - `https://daylineclock.com/sitemap/core.xml`
+   - `https://daylineclock.com/sitemap/corridors.xml`
+   - `https://daylineclock.com/sitemap/converters.xml`
+   - `https://daylineclock.com/sitemap/shifts.xml`
+   - `https://daylineclock.com/sitemap/sports.xml`
 
 ### 2. Vercel Custom Domain Setup
 1. In the Vercel Dashboard, navigate to **Project Settings → Domains**.
@@ -188,4 +185,4 @@ To enable AdSense ads:
 1. **Ad Placement Rule**: All `<AdSlot />` components default to OFF via `NEXT_PUBLIC_ENABLE_ADS=false` until approved.
 2. **Never Above Results on Mobile**: The leaderboard banner uses `hidden md:flex`, guaranteeing ads never displace tool results on mobile viewports.
 3. **ads.txt**: Verify `https://yourdomain.com/ads.txt` serves HTTP 200 with your genuine `pub-XXXXXXXXXXXXXXXX` publisher ID.
-4. **GDPR/UK Cookie Consent**: Cookie consent banner automatically activates for first-time visitors, recording consent in `localStorage`.
+4. **EEA/UK/Switzerland Consent**: When AdSense is enabled, use Google's Privacy & Messaging (or a Google-certified CMP) to satisfy EEA/UK consent requirements.

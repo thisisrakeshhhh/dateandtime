@@ -143,7 +143,7 @@ export default function EventClient() {
 
   const embedCode = useMemo(() => {
     if (!eventData || !currentUrl) return '';
-    return `<iframe src="${currentUrl.replace('/event?', '/event/embed?')}" width="100%" height="320" style="border:1px solid #e2e8f0;border-radius:12px;max-width:540px;" title="${eventData.title}"></iframe><div style="font-size:12px;margin-top:4px;color:#64748b;"><a href="${currentUrl}" target="_blank" rel="noopener noreferrer" style="color:#E85D4E;text-decoration:none;">View on TimeBridge</a></div>`;
+    return `<iframe src="${currentUrl.replace('/event?', '/event/embed?')}" width="100%" height="320" style="border:1px solid #e2e8f0;border-radius:12px;max-width:540px;" title="${eventData.title}"></iframe><div style="font-size:12px;margin-top:4px;color:#64748b;"><a href="${currentUrl}" target="_blank" rel="noopener noreferrer" style="color:#E85D4E;text-decoration:none;">View on Dayline</a></div>`;
   }, [eventData, currentUrl]);
 
   const handleCopyEmbed = () => {

@@ -112,13 +112,13 @@ export function generateCountryArticle(country: Place): CountryArticleReport {
   // Paragraph 5: Cross-Border Logistics & Precision Timekeeping (4 styles, each ~60-70 words)
   let p5 = "";
   if (v5 === 0) {
-    p5 = `Calculations for ${country.name} on TimeBridge are computed directly from authoritative IANA Time Zone Database records, ensuring second-by-second accuracy across statutory legislative changes. When coordinating transatlantic, European, or Asia-Pacific projects with partners in ${country.name}, referencing synchronized timestamps guarantees that commercial contracts, travel arrivals, and remote standups proceed smoothly.`;
+    p5 = `Calculations for ${country.name} on Dayline are computed directly from authoritative IANA Time Zone Database records, ensuring second-by-second accuracy across statutory legislative changes. When coordinating transatlantic, European, or Asia-Pacific projects with partners in ${country.name}, referencing synchronized timestamps guarantees that commercial contracts, travel arrivals, and remote standups proceed smoothly.`;
   } else if (v5 === 1) {
-    p5 = `All time calculations for ${country.name} published on TimeBridge rely on official IANA zone standards, incorporating municipal boundary rules and statutory adjustments. Global enterprises coordinating international trade corridors with ${country.name} can trust these real-time calculations to prevent scheduling missteps and maintain punctual project delivery across all communication channels.`;
+    p5 = `All time calculations for ${country.name} published on Dayline rely on official IANA zone standards, incorporating municipal boundary rules and statutory adjustments. Global enterprises coordinating international trade corridors with ${country.name} can trust these real-time calculations to prevent scheduling missteps and maintain punctual project delivery across all communication channels.`;
   } else if (v5 === 2) {
-    p5 = `Powered by the authoritative Olson time zone repository, TimeBridge delivers minute-level precision for all time metrics across ${country.name}. Whether synchronizing distributed cloud systems, international flight manifests, or cross-border conference schedules, using verified zone offsets ensures flawless coordination and reliable data exchange.`;
+    p5 = `Powered by the authoritative Olson time zone repository, Dayline delivers minute-level precision for all time metrics across ${country.name}. Whether synchronizing distributed cloud systems, international flight manifests, or cross-border conference schedules, using verified zone offsets ensures flawless coordination and reliable data exchange.`;
   } else {
-    p5 = `TimeBridge leverages real-time astronomical algorithms and official IANA database parameters for ${country.name}. Remote organizations interfacing with counterparts in ${country.name} benefit from dependable, verified time data that eliminates timezone confusion across all global business channels and travel itineraries.`;
+    p5 = `Dayline leverages real-time astronomical algorithms and official IANA database parameters for ${country.name}. Remote organizations interfacing with counterparts in ${country.name} benefit from dependable, verified time data that eliminates timezone confusion across all global business channels and travel itineraries.`;
   }
 
   const paragraphs = [p1, p2, p3, p4, p5];

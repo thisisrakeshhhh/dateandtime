@@ -9,6 +9,7 @@ import {
   formatHourMinuteDiff,
   formatMinutesDuration,
   isCoordinateDaytime,
+  getAnnualTimeDifferenceProfile,
 } from "../lib/time";
 
 describe("Time & Timezone Calculations - Step 0 Validation", () => {
@@ -449,6 +450,19 @@ describe("Time & Timezone Calculations - Step 0 Validation", () => {
       expect(term.subsolarPoint).toBeDefined();
       expect(term.declinationDegrees).toBeGreaterThan(20);
       expect(term.nightPolygonLatLngs.length).toBeGreaterThan(100);
+    });
+
+    it("computes 12-month swings and exact 2027 DST transition dates for UK to New Zealand", () => {
+      const profile = getAnnualTimeDifferenceProfile(
+        "Europe/London",
+        "Pacific/Auckland",
+        DateTime.fromISO("2027-01-15T12:00:00Z")
+      );
+      expect(profile.isConstantYearRound).toBe(false);
+      expect(profile.minDiffLabel).toBe("+11h");
+      expect(profile.maxDiffLabel).toBe("+13h");
+      expect(profile.months.length).toBe(12);
+      expect(profile.swings.length).toBe(4);
     });
   });
 });

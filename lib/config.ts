@@ -66,8 +66,8 @@ export function getDomain(): string {
 export const CONTACT_EMAIL = (process.env.CONTACT_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL || "").trim();
 
 export const siteConfig: SiteConfig = {
-  name: "TimeBridge",
-  shortName: "TimeBridge",
+  name: "Dayline",
+  shortName: "Dayline",
   tagline: "Live World Time Difference, Interactive Day/Night Map & Best Time to Call",
   description:
     "Accurate time difference calculator, live solar terminator world map, daylight saving tracker, distance measurement, and optimal call window finder across world cities and countries.",

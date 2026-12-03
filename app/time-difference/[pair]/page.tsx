@@ -8,7 +8,12 @@ import {
   getRelatedPairs,
   formatPlaceWithZone,
 } from "@/lib/places";
-import { calculateTimeDifference, calculateBestTimeToCall, getPlaceTimeInfo } from "@/lib/time";
+import {
+  calculateTimeDifference,
+  calculateBestTimeToCall,
+  getPlaceTimeInfo,
+  getAnnualTimeDifferenceProfile,
+} from "@/lib/time";
 import { calculateDistance } from "@/lib/distance";
 import {
   generatePairArticle,
@@ -17,6 +22,7 @@ import {
 } from "@/lib/seo";
 import { siteConfig } from "@/lib/config";
 import PairClientView from "@/components/PairClientView";
+import YearDifferenceStrip from "@/components/YearDifferenceStrip";
 import FaqBlock from "@/components/FaqBlock";
 import AdSlot from "@/components/AdSlot";
 import FlagIcon from "@/components/FlagIcon";
@@ -141,6 +147,7 @@ export default async function TimeDifferencePage({ params }: PageProps) {
   const article = generatePairArticle(placeA, placeB, diff, bestTime, dist);
   const faqs = generatePairFaqs(placeA, placeB, diff, bestTime, dist);
   const relatedPairs = getRelatedPairs(placeA.slug, placeB.slug, 6);
+  const annualProfile = getAnnualTimeDifferenceProfile(placeA.timezone, placeB.timezone);
 
   const shortA = placeA.name;
   const shortB = placeB.name;
@@ -182,12 +189,18 @@ export default async function TimeDifferencePage({ params }: PageProps) {
           {article.h1}
         </h1>
         <p className="text-sm text-[#6B6B6B] dark:text-[#A0A0A0] mt-1.5 leading-relaxed">
-          {diff.verbalSummary}
+          {diff.verbalSummary}{" "}
+          {bestTime.hasOverlap
+            ? `Best time to call ${shortB} from ${shortA}: ${bestTime.recommendedWindowFrom} (${shortA} time), which is ${bestTime.recommendedWindowTo} in ${shortB}.`
+            : `No direct 9 AM – 9 PM overlap; try early morning or late evening in ${shortA}.`}
         </p>
       </div>
 
       {/* 1. Tool First: Interactive Map & Compare Card */}
       <PairClientView placeA={placeA} placeB={placeB} />
+
+      {/* 12-Month Difference Through the Year Visual Strip */}
+      <YearDifferenceStrip fromName={shortA} toName={shortB} profile={annualProfile} />
 
       {/* AdSlot */}
       <div className="my-6">

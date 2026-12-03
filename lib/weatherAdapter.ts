@@ -127,7 +127,7 @@ export async function fetchWeather(lat: number, lng: number): Promise<WeatherRes
       signal: controller.signal,
       next: { revalidate: 900 },
       headers: {
-        "User-Agent": "TimeBridge-App/1.0",
+        "User-Agent": "Dayline-App/1.0",
       },
     });
 

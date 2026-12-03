@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { country: countrySlug } = await params;
   const country = getCountryBySlug(countrySlug);
   if (!country) {
-    return { title: 'Daylight Saving Time Info | TimeBridge' };
+    return { title: 'Daylight Saving Time Info | Dayline' };
   }
 
   const countryLabel = formatPlaceWithZone(country);

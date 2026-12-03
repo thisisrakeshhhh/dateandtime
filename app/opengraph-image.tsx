@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'TimeBridge - World Time Difference & Interactive Map';
+export const alt = 'Dayline - World Time Difference & Interactive Map';
 export const size = {
   width: 1200,
   height: 630,
@@ -48,7 +48,7 @@ export default function Image() {
               letterSpacing: '-0.02em',
             }}
           >
-            TimeBridge
+            Dayline
           </span>
         </div>
         <p

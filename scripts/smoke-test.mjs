@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * TimeBridge Production Smoke Test Suite
+ * Dayline Production Smoke Test Suite
  * Usage: node scripts/smoke-test.mjs [baseUrl]
  * Example: node scripts/smoke-test.mjs https://dateandtime-sable.vercel.app
  */
@@ -37,7 +37,7 @@ async function fetchSafe(url, options = {}, retries = 2) {
       const res = await fetch(url, {
         ...options,
         headers: {
-          'User-Agent': 'TimeBridge-SmokeTest/1.0',
+          'User-Agent': 'Dayline-SmokeTest/1.0',
           ...(options.headers || {}),
         },
       });
@@ -182,9 +182,9 @@ async function runSmokeTests() {
     );
     report(`og:url matches canonical on ${path}`, ogUrlMatches, `og:url: ${ogUrl || 'none'} | canonical: ${canonical || 'none'}`);
 
-    // 2. Title must not duplicate brand (e.g. "TimeBridge | TimeBridge" or "| TimeBridge | TimeBridge")
-    const brandOccurrences = (title.match(/TimeBridge/gi) || []).length;
-    const hasDuplicatedBrand = brandOccurrences > 1 || /\|\s*TimeBridge\s*\|\s*TimeBridge/i.test(title);
+    // 2. Title must not duplicate brand (e.g. "Dayline | Dayline" or "| Dayline | Dayline")
+    const brandOccurrences = (title.match(/Dayline/gi) || []).length;
+    const hasDuplicatedBrand = brandOccurrences > 1 || /\|\s*Dayline\s*\|\s*Dayline/i.test(title);
     report(`No duplicated brand in title on ${path}`, !hasDuplicatedBrand, `title: "${title}"`);
   }
 
@@ -318,7 +318,7 @@ async function runSmokeTests() {
     'TODO',
     'TBD',
     'lorem',
-    'TimeBridgeintegrates',
+    'Daylineintegrates',
     'Place A',
     'Place B',
     'undefined',

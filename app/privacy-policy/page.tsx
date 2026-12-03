@@ -135,10 +135,13 @@ export default function PrivacyPolicyPage() {
               infrastructure.
             </li>
             <li>
-              <strong>Google AdSense (When Enabled):</strong> Once advertising is enabled on the site,
-              third-party advertising partners including Google LLC (Google AdSense) may use cookies
-              and web beacons to serve personalized or contextual advertisements based on your prior
-              visits to this or other websites. You can opt out of personalized Google advertising at{" "}
+              <strong>Google AdSense &amp; EEA/UK Consent (When Enabled):</strong> Once advertising is
+              enabled on the site, third-party advertising partners including Google LLC (Google AdSense)
+              may use cookies and web beacons to serve personalized or contextual advertisements based on
+              your prior visits to this or other websites. For visitors in the EEA, the UK, and
+              Switzerland, advertising consent is managed via Google&apos;s Privacy &amp; Messaging / a
+              Google-certified Consent Management Platform (CMP) before personalized ad cookies are used.
+              You can opt out of personalized Google advertising at{" "}
               <a
                 href="https://policies.google.com/technologies/ads"
                 target="_blank"

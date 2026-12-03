@@ -163,7 +163,7 @@ export default async function GuideArticlePage({
       {/* Related Interactive Tools */}
       <section className="space-y-4 pt-4 border-t border-neutral-200/80 dark:border-neutral-800">
         <h2 className="text-lg font-bold text-neutral-900 dark:text-white">
-          Try Related TimeBridge Tools
+          Try Related Dayline Tools
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {guide.relatedLinks.map((item) => (

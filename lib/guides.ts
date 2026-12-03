@@ -34,7 +34,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
   {
     slug: "what-is-utc",
     title: "What Is UTC? Coordinated Universal Time Explained",
-    metaTitle: "What Is UTC? Coordinated Universal Time Explained | TimeBridge",
+    metaTitle: "What Is UTC? Coordinated Universal Time Explained | Dayline",
     description:
       "Learn what Coordinated Universal Time (UTC) is, how atomic clocks and leap seconds keep it accurate, and why every modern time zone is defined as an offset from UTC.",
     category: "Time Standards",
@@ -101,7 +101,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
   {
     slug: "gmt-vs-utc",
     title: "GMT vs UTC: What Is the Difference?",
-    metaTitle: "GMT vs UTC: Key Differences & When Each Is Used | TimeBridge",
+    metaTitle: "GMT vs UTC: Key Differences & When Each Is Used | Dayline",
     description:
       "Compare Greenwich Mean Time (GMT) and Coordinated Universal Time (UTC). Learn why UTC is an atomic standard while GMT is a time zone used in the UK and West Africa.",
     category: "Time Standards",
@@ -166,7 +166,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
   {
     slug: "why-some-countries-use-30-minute-offsets",
     title: "Why Do Some Countries Use 30-Minute and 45-Minute Time Zones?",
-    metaTitle: "Why Some Countries Use 30 & 45-Minute Time Offsets | TimeBridge",
+    metaTitle: "Why Some Countries Use 30 & 45-Minute Time Offsets | Dayline",
     description:
       "Discover why India (UTC+05:30), Nepal (UTC+05:45), Iran, Newfoundland, and South Australia use fractional half-hour and quarter-hour UTC offsets.",
     category: "Geography & Offsets",
@@ -236,7 +236,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
   {
     slug: "what-is-daylight-saving-time",
     title: "What Is Daylight Saving Time (DST) and How Does It Shift Global Meetings?",
-    metaTitle: "What Is Daylight Saving Time (DST)? Dates & Meeting Impact | TimeBridge",
+    metaTitle: "What Is Daylight Saving Time (DST)? Dates & Meeting Impact | Dayline",
     description:
       "Understand how Daylight Saving Time works, why the US and Europe switch on different dates, and how DST changes meeting times with India, Japan, and Australia.",
     category: "Daylight Saving",
@@ -297,7 +297,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
   {
     slug: "how-does-the-international-date-line-work",
     title: "How Does the International Date Line Work?",
-    metaTitle: "How the International Date Line Works: Crossing Today & Tomorrow | TimeBridge",
+    metaTitle: "How the International Date Line Works: Crossing Today & Tomorrow | Dayline",
     description:
       "Learn where the International Date Line runs in the Pacific Ocean, why crossing it changes the calendar date by 24 hours, and why it zigzags around island nations.",
     category: "Geography & Offsets",
@@ -357,7 +357,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
   {
     slug: "how-world-clocks-calculate-local-time",
     title: "How Does a World Clock Calculate Local Time?",
-    metaTitle: "How a World Clock Calculates Local Time: IANA tzdata & Solar Math | TimeBridge",
+    metaTitle: "How a World Clock Calculates Local Time: IANA tzdata & Solar Math | Dayline",
     description:
       "See how accurate world clocks convert a single UTC timestamp into local city time using IANA tzdata rules, and how solar terminator maps estimate day and night.",
     category: "Engineering & Methodology",
@@ -374,7 +374,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
       {
         heading: "Step 1: UTC Timestamp to IANA Wall-Clock Time",
         paragraphs: [
-          "Rather than relying on fixed UTC offsets like +05:30 or -05:00, TimeBridge maps every city and country to its canonical IANA zone ID. At any moment, Luxon evaluates the UTC instant against that zone's active offset rule, automatically accounting for 30-minute offsets, 45-minute offsets, and DST transitions.",
+          "Rather than relying on fixed UTC offsets like +05:30 or -05:00, Dayline maps every city and country to its canonical IANA zone ID. At any moment, Luxon evaluates the UTC instant against that zone's active offset rule, automatically accounting for 30-minute offsets, 45-minute offsets, and DST transitions.",
         ],
       },
       {
@@ -399,7 +399,7 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
     ],
     relatedLinks: [
       {
-        label: "About TimeBridge Methodology",
+        label: "About Dayline Methodology",
         href: "/about",
         description: "Read our data sources and calculation standards.",
       },
@@ -412,6 +412,74 @@ export const EDUCATIONAL_GUIDES: GuideArticle[] = [
         label: "Global Time Corridors",
         href: "/all-corridors",
         description: "Compare time differences and calling windows.",
+      },
+    ],
+  },
+  {
+    slug: "when-do-clocks-change-2027",
+    title: "When Do the Clocks Change in 2027? US, UK, Australia & New Zealand DST Dates",
+    metaTitle: "When Do Clocks Change in 2027? US, UK, AU & NZ DST Dates + Mismatch Weeks | Dayline",
+    description:
+      "Exact 2027 Daylight Saving Time start and end dates for the US, Canada, UK, Australia, and New Zealand—including the March 14–28 and Oct 31–Nov 7 US–UK mismatch weeks.",
+    category: "Daylight Saving",
+    readTime: "5 min read",
+    updatedAt: "2026-12-04",
+    intro:
+      "Every spring and autumn, international meeting times shift unexpectedly because the US, UK, Australia, and New Zealand change their clocks on different Sundays. Here are the exact 2027 transition dates and the mismatch weeks where gaps temporarily widen or shrink.",
+    keyTakeaways: [
+      "US & Canada spring forward on Sunday, March 14, 2027, and fall back on Sunday, November 7, 2027.",
+      "UK & EU spring forward on Sunday, March 28, 2027, and fall back on Sunday, October 31, 2027.",
+      "US–UK mismatch weeks: March 14–28, 2027 and October 31 – November 7, 2027 (London and New York are 4 hours apart instead of 5).",
+      "New Zealand ends DST on April 4, 2027 and starts again on September 26, 2027; Australian DST states (NSW, VIC, TAS, ACT, SA) end April 4 and restart October 3, 2027.",
+    ],
+    sections: [
+      {
+        heading: "2027 Clock-Change Calendar by Region",
+        paragraphs: [
+          "Most scheduling errors happen in the 1-to-3 week windows when one country has already switched its clocks and its partner country has not.",
+        ],
+        bullets: [
+          "United States & Canada: Clocks go forward March 14, 2027 (2:00 AM) and back November 7, 2027 (2:00 AM). Arizona (except Navajo Nation) and Saskatchewan do not change.",
+          "United Kingdom & European Union: Clocks go forward March 28, 2027 (1:00 AM UTC) and back October 31, 2027 (1:00 AM UTC).",
+          "New Zealand: Clocks go back April 4, 2027 (NZDT to NZST) and forward September 26, 2027 (NZST to NZDT).",
+          "Australia (NSW, VIC, TAS, ACT, SA): Clocks go back April 4, 2027 and forward October 3, 2027. Queensland (Brisbane), Western Australia (Perth), and Northern Territory (Darwin) do not change.",
+        ],
+      },
+      {
+        heading: "The 2027 US–UK Mismatch Weeks (March 14–28 & Oct 31–Nov 7)",
+        paragraphs: [
+          "For most of the year, New York is 5 hours behind London. However, because the US switches two weeks earlier in spring and one week later in autumn, New York and London are only 4 hours apart from March 14 to March 28, 2027, and again from October 31 to November 7, 2027.",
+          "Meanwhile, because London and Auckland sit in opposite hemispheres, the UK to New Zealand gap swings between 13 hours (Oct–Mar), 12 hours (brief transition weeks), and 11 hours (Apr–Sep).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Why is the US–UK time difference 4 hours for two weeks in March 2027?",
+        answer:
+          "The US moves to Daylight Time on March 14, 2027, while the UK stays on GMT until March 28, 2027. During those two weeks, EDT (UTC-4) to GMT (UTC+0) is a 4-hour gap.",
+      },
+      {
+        question: "Do all Australian states change clocks in 2027?",
+        answer:
+          "No. New South Wales, Victoria, Tasmania, the ACT, and South Australia observe DST, while Queensland, Western Australia, and the Northern Territory stay on standard time all year.",
+      },
+    ],
+    relatedLinks: [
+      {
+        label: "US to UK Time Difference",
+        href: "/time-difference/united-states-to-united-kingdom",
+        description: "View the 12-month US–UK difference strip and live overlap.",
+      },
+      {
+        label: "UK to New Zealand Time Difference",
+        href: "/time-difference/united-kingdom-to-new-zealand",
+        description: "See the 11h / 12h / 13h annual swing across 2027.",
+      },
+      {
+        label: "US Daylight Saving Tracker",
+        href: "/daylight-saving-time/united-states",
+        description: "Live countdown to the next US clock change.",
       },
     ],
   },

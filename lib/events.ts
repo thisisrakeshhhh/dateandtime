@@ -119,7 +119,7 @@ export function generateIcsContent(event: EventData): string {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//TimeBridge//Event Share//EN',
+    'PRODID:-//Dayline//Event Share//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',

@@ -76,7 +76,7 @@ export default function HomePage() {
                 Minute-Precise Fractional Time Zones
               </h2>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Standard round-hour approximations fail for millions of people worldwide. TimeBridge natively calculates fractional 30-minute and 45-minute offsets across India (IST, UTC+05:30), Nepal (NPT, UTC+05:45), South Australia &amp; Northern Territory (ACST, UTC+09:30), Newfoundland (NST, UTC-03:30), and Chatham Islands (CHAST, UTC+12:45).
+                Standard round-hour approximations fail for millions of people worldwide. Dayline natively calculates fractional 30-minute and 45-minute offsets across India (IST, UTC+05:30), Nepal (NPT, UTC+05:45), South Australia &amp; Northern Territory (ACST, UTC+09:30), Newfoundland (NST, UTC-03:30), and Chatham Islands (CHAST, UTC+12:45).
               </p>
             </div>
 
@@ -100,7 +100,7 @@ export default function HomePage() {
                 Bilateral Calling &amp; Office Overlap Windows
               </h2>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Planning distributed team syncs, client meetings, or family catch-ups requires knowing mutual awake hours. TimeBridge computes the exact intersection of 9:00 AM to 9:00 PM awake windows and standard 9:00 AM to 5:00 PM business office hours, factoring in cross-midnight shifts and daylight saving variance.
+                Planning distributed team syncs, client meetings, or family catch-ups requires knowing mutual awake hours. Dayline computes the exact intersection of 9:00 AM to 9:00 PM awake windows and standard 9:00 AM to 5:00 PM business office hours, factoring in cross-midnight shifts and daylight saving variance.
               </p>
             </div>
 
@@ -121,7 +121,7 @@ export default function HomePage() {
           <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#161616] border border-neutral-200/80 dark:border-neutral-800 space-y-4 shadow-xs">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#E85D4E]">
               <ShieldCheck className="w-4 h-4" />
-              <span>Explore TimeBridge Directories &amp; Specialized Tools</span>
+              <span>Explore Dayline Directories &amp; Specialized Tools</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-2">
               <Link

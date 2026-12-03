@@ -503,7 +503,7 @@ export default function PlaceDetailsCard({
       <div className="text-center text-[11px] text-neutral-400 dark:text-neutral-500 pt-0.5">
         Feedback or add a missing city?{" "}
         <a
-          href={`mailto:${siteConfig.contactEmail}?subject=TimeBridge%20Suggestion`}
+          href={`mailto:${siteConfig.contactEmail}?subject=Dayline%20Suggestion`}
           className="text-[#E85D4E] hover:underline font-medium"
         >
           {siteConfig.contactEmail}

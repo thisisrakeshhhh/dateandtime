@@ -78,7 +78,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 5. Send email through Resend API
-    const fromAddress = process.env.RESEND_FROM_EMAIL?.trim() || 'TimeBridge Contact <onboarding@resend.dev>';
+    const fromAddress = process.env.RESEND_FROM_EMAIL?.trim() || 'Dayline Contact <onboarding@resend.dev>';
 
     const resendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
         from: fromAddress,
         to: destination,
         reply_to: email,
-        subject: `[TimeBridge Contact] ${subject}`,
+        subject: `[Dayline Contact] ${subject}`,
         text: `Sender Name: ${name}\nSender Email: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
       }),
     });

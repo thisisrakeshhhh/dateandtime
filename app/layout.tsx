@@ -76,7 +76,7 @@ export default function RootLayout({
                 </p>
                 <p className="leading-relaxed text-[11px] max-w-xs">
                   World time difference tool with interactive solar terminator map,
-                  seasonal weather estimates and minute-accurate calling hours.
+                  12-month DST swing charts, and minute-accurate calling hours.
                 </p>
               </div>
 

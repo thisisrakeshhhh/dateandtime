@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import EventClient from '@/components/EventClient';
 
 export const metadata: Metadata = {
-  title: 'Event Time | TimeBridge',
+  title: 'Event Time | Dayline',
   robots: {
     index: false,
     follow: false,

@@ -48,7 +48,7 @@ export default function JetLagClient() {
               className="w-full bg-card border border-theme rounded-xl px-3 py-2.5 text-sm text-foreground focus:border-accent outline-none"
             >
               {allPlaces.map((p) => (
-                <option key={p.slug} value={p.slug}>
+                <option key={`${p.type}-${p.slug}`} value={p.slug}>
                   {p.name} {p.type === 'city' ? `(${p.countryName})` : ''}
                 </option>
               ))}
@@ -66,7 +66,7 @@ export default function JetLagClient() {
               className="w-full bg-card border border-theme rounded-xl px-3 py-2.5 text-sm text-foreground focus:border-accent outline-none"
             >
               {allPlaces.map((p) => (
-                <option key={p.slug} value={p.slug}>
+                <option key={`${p.type}-${p.slug}`} value={p.slug}>
                   {p.name} {p.type === 'city' ? `(${p.countryName})` : ''}
                 </option>
               ))}

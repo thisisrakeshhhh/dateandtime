@@ -122,10 +122,10 @@ export function calculateShiftAnalysis(input: ShiftInput): ShiftAnalysisResult {
     const targetStart = validStartDt.setZone(tz.ianaZone);
     const targetEnd = validEndDt.setZone(tz.ianaZone);
 
-    // Day difference
-    const startDayDiff = Math.round(
-      (targetStart.startOf("day").toMillis() - validStartDt.startOf("day").toMillis()) / 86400000
-    );
+    // Calendar day difference between target start date and source shift start date
+    const targetDateUtc = DateTime.fromISO(targetStart.toISODate() || input.dateIso, { zone: "utc" });
+    const sourceDateUtc = DateTime.fromISO(validStartDt.toISODate() || input.dateIso, { zone: "utc" });
+    const startDayDiff = Math.round(targetDateUtc.diff(sourceDateUtc, "days").days);
 
     let dayOffsetLabel = "Same day";
     if (startDayDiff > 0) dayOffsetLabel = "Next day";

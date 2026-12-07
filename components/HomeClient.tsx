@@ -11,7 +11,7 @@ import WorldMapContainer from "@/components/Map";
 import PlaceDetailsCard from "@/components/PlaceDetailsCard";
 import CompareCard from "@/components/CompareCard";
 import LocationModal from "@/components/LocationModal";
-import { PinnedWatchlist, TimeTravelScrubber } from "@/components/MapEngagementBar";
+import { PinnedWatchlist, TimeTravelScrubber, DayNightLegend } from "@/components/MapEngagementBar";
 
 interface HomeClientProps {
   initialPlaceA: Place | null;
@@ -263,6 +263,9 @@ export default function HomeClient({
           onSelectPlace={handleSelectPlace}
           onRemovePin={handleRemovePin}
         />
+
+        {/* Top-Right Day / Night Map Legend */}
+        <DayNightLegend hidden={showSidePanel && !!(placeA || placeB)} />
 
         {/* Interactive 24h Solar Time Travel Scrubber */}
         <TimeTravelScrubber

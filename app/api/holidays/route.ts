@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 
 interface NagerHoliday {
   date: string;
@@ -8,13 +9,29 @@ interface NagerHoliday {
   global: boolean;
 }
 
-export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const countryCode = searchParams.get("countryCode")?.toUpperCase();
-  const dateParam = searchParams.get("date"); // e.g. "2026-11-21"
+const COUNTRY_CODE_REGEX = /^[A-Z]{2}$/;
+const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
 
-  if (!countryCode) {
-    return NextResponse.json({ success: false, error: "Missing countryCode" }, { status: 400 });
+export async function GET(request: NextRequest) {
+  const clientIp = getClientIp(request);
+  const rateCheck = checkRateLimit(`holidays:${clientIp}`, 60, 60000);
+  if (!rateCheck.allowed) {
+    return NextResponse.json(
+      { success: false, error: "Too many requests. Please try again later." },
+      { status: 429 }
+    );
+  }
+
+  const { searchParams } = new URL(request.url);
+  const countryCode = searchParams.get("countryCode")?.trim().toUpperCase();
+  const dateParam = searchParams.get("date")?.trim(); // e.g. "2026-11-21"
+
+  if (!countryCode || !COUNTRY_CODE_REGEX.test(countryCode)) {
+    return NextResponse.json({ success: false, error: "Invalid or missing countryCode" }, { status: 400 });
+  }
+
+  if (dateParam && !DATE_REGEX.test(dateParam)) {
+    return NextResponse.json({ success: false, error: "Invalid date format (expected YYYY-MM-DD)" }, { status: 400 });
   }
 
   const todayStr = dateParam || new Date().toISOString().slice(0, 10);

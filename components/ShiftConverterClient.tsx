@@ -6,6 +6,7 @@ import {
   encodeShiftToParams,
   decodeShiftFromParams,
   ShiftInput,
+  CLIENT_COUNTRIES,
 } from "@/lib/shifts";
 import {
   Calendar,
@@ -76,25 +77,28 @@ export default function ShiftConverterClient({
   });
 
   const [workDays, setWorkDays] = useState<string[]>(["Mon", "Tue", "Wed", "Thu", "Fri"]);
-  const [dateIso, setDateIso] = useState<string>(() => {
-    const d = new Date();
-    return d.toISOString().split("T")[0];
-  });
+  const [dateIso, setDateIso] = useState<string>("2026-06-15");
 
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Read URL search params on mount if present
+  // Read URL search params or today's date on mount (avoids static-build SSR hydration mismatch)
   useEffect(() => {
-    if (typeof window !== "undefined" && window.location.search) {
-      try {
-        const decoded = decodeShiftFromParams(new URLSearchParams(window.location.search));
-        if (decoded.startTime) setStartTime(decoded.startTime);
-        if (decoded.endTime) setEndTime(decoded.endTime);
-        if (decoded.shiftZone) setShiftZone(decoded.shiftZone);
-        if (decoded.clientCountrySlug) setClientCountry(decoded.clientCountrySlug);
-        if (decoded.workDays && decoded.workDays.length > 0) setWorkDays(decoded.workDays);
-        if (decoded.dateIso) setDateIso(decoded.dateIso);
-      } catch {}
+    if (typeof window !== "undefined") {
+      if (window.location.search) {
+        try {
+          const decoded = decodeShiftFromParams(new URLSearchParams(window.location.search));
+          if (decoded.startTime) setStartTime(decoded.startTime);
+          if (decoded.endTime) setEndTime(decoded.endTime);
+          if (decoded.shiftZone) setShiftZone(decoded.shiftZone);
+          if (decoded.clientCountrySlug) setClientCountry(decoded.clientCountrySlug);
+          if (decoded.workDays && decoded.workDays.length > 0) setWorkDays(decoded.workDays);
+          if (decoded.dateIso) {
+            setDateIso(decoded.dateIso);
+            return;
+          }
+        } catch {}
+      }
+      setDateIso(new Date().toISOString().split("T")[0]);
     }
   }, []);
 
@@ -373,12 +377,21 @@ export default function ShiftConverterClient({
           <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider block">
             Primary Office Overlap
           </span>
-          <p className="text-xl font-bold text-[#E85D4E] mt-0.5">
-            {analysis.targets[0]?.overlapFormatted || "0m"}
-          </p>
-          <p className="text-[11px] text-neutral-500 mt-1">
-            {analysis.targets[0]?.overlapWindow}
-          </p>
+          {(() => {
+            const primaryZone = CLIENT_COUNTRIES[clientCountry]?.primaryZone;
+            const primaryTarget =
+              analysis.targets.find((t) => t.ianaZone === primaryZone) || analysis.targets[0];
+            return (
+              <>
+                <p className="text-xl font-bold text-[#E85D4E] mt-0.5">
+                  {primaryTarget?.overlapFormatted || "0m"}
+                </p>
+                <p className="text-[11px] text-neutral-500 mt-1">
+                  {primaryTarget?.overlapWindow}
+                </p>
+              </>
+            );
+          })()}
         </div>
       </div>
 

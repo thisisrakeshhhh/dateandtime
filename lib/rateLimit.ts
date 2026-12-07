@@ -36,9 +36,14 @@ export function checkRateLimit(
 }
 
 export function getClientIp(req: Request): string {
+  // Prefer Cloudflare's authoritative edge header before x-forwarded-for
+  const cfIp = req.headers.get('cf-connecting-ip');
+  if (cfIp) {
+    return cfIp.trim();
+  }
   const forwarded = req.headers.get('x-forwarded-for');
   if (forwarded) {
     return forwarded.split(',')[0].trim();
   }
-  return req.headers.get('x-real-ip') || req.headers.get('cf-connecting-ip') || '127.0.0.1';
+  return req.headers.get('x-real-ip') || '127.0.0.1';
 }

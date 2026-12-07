@@ -29,7 +29,7 @@ function getSeedHash(seed: string): number {
 export function generateDSTReport(country: Place): DSTReport {
   const primaryZone = country.timezone || "UTC";
   const numZones = country.otherZones && country.otherZones.length > 0 ? 1 + country.otherZones.length : 1;
-  const daylight = computeAnnualDaylightRange(country.lat, country.lng);
+  const daylight = computeAnnualDaylightRange(country.lat, country.lng, primaryZone);
   const holidays = getCountryPublicHolidays(country.countryIso, country.name);
   const nextChange = getNextClockChange(primaryZone, DateTime.now());
   const dstSummary = getDstSummaryForCountry(primaryZone, country.name);

@@ -36,7 +36,7 @@ export interface CityTimeReport {
   city: Place;
   displayName: string;
   countryWithZone: string;
-  localTime: DateTime;
+  localTimeIso: string;
   formattedTime: string;
   formattedDate: string;
   weekday: string;
@@ -80,14 +80,14 @@ export function generateCityTimeReport(city: Place, now: DateTime = DateTime.now
 
   // Solar times & Annual daylight
   const solar = getSolarTimes(city.lat, city.lng, city.timezone, now.toJSDate());
-  const annualDaylight = computeAnnualDaylightRange(city.lat, city.lng);
+  const annualDaylight = computeAnnualDaylightRange(city.lat, city.lng, city.timezone);
   const holidays = getCountryPublicHolidays(city.countryIso, city.countryName || city.name);
   const holidaySummary = holidays.slice(0, 3).map((h) => `${h.name} (${h.dateStr})`).join(", ");
 
-  // Comparison with 6 major global cities
+  // Comparison with 6 major global cities (diff > 0 means hub is ahead of this city)
   const differencesFromMajor: MajorCityDiff[] = MAJOR_HUBS.map((hub) => {
     const hubTime = now.setZone(hub.timezone);
-    const diffMinutes = localTime.offset - hubTime.offset;
+    const diffMinutes = hubTime.offset - localTime.offset;
     const absDiff = Math.abs(diffMinutes);
     const h = Math.floor(absDiff / 60);
     const m = absDiff % 60;
@@ -185,9 +185,9 @@ export function generateCityTimeReport(city: Place, now: DateTime = DateTime.now
   // Section 3: Business Hours and International Calling Overlap (6 styles)
   let section3Body = '';
   if (v3 === 0) {
-    section3Body = `Aligning business operations between ${city.name} and top international hubs depends on standard business schedules. When cross-referencing with ${h1.name}, ${city.name} is ${diff1.diffFormatted}. Relative to ${h2.name}, the time delta is ${diff2.diffFormatted}. Across other major financial hubs, local clocks are ${diff3.diffFormatted} compared to ${h3.name}, and ${diff4.diffFormatted} against ${h4.name}. Shared working windows are most effective when scheduled during matching daytime blocks, avoiding disruptive late-night or dawn meetings for distributed counterparts.`;
+    section3Body = `Aligning business operations between ${city.name} and top international hubs depends on standard business schedules. Compared to ${city.name}, ${h1.name} is ${diff1.diffFormatted}. Relative to ${city.name}, ${h2.name} has a time delta of ${diff2.diffFormatted}. Across other major financial hubs, ${h3.name} is ${diff3.diffFormatted}, and ${h4.name} is ${diff4.diffFormatted}. Shared working windows are most effective when scheduled during matching daytime blocks, avoiding disruptive late-night or dawn meetings for distributed counterparts.`;
   } else if (v3 === 1) {
-    section3Body = `For multinational firms conducting business in ${city.name}, syncing with global markets requires navigating diverse time offsets. Local clocks are ${diff1.diffFormatted} relative to ${h1.name}, ${diff2.diffFormatted} compared to ${h2.name}, ${diff3.diffFormatted} against ${h3.name}, and ${diff4.diffFormatted} relative to ${h4.name}. Structuring calls around these offsets ensures seamless conference schedules, predictable executive handoffs, and consistent project velocity without team fatigue.`;
+    section3Body = `For multinational firms conducting business in ${city.name}, syncing with global markets requires navigating diverse time offsets. Relative to ${city.name}, ${h1.name} is ${diff1.diffFormatted}, ${h2.name} is ${diff2.diffFormatted}, ${h3.name} is ${diff3.diffFormatted}, and ${h4.name} is ${diff4.diffFormatted}. Structuring calls around these offsets ensures seamless conference schedules, predictable executive handoffs, and consistent project velocity without team fatigue.`;
   } else if (v3 === 2) {
     section3Body = `Scheduling cross-border meetings with partners in ${city.name} involves monitoring regional differences with key financial epicenters: ${diff1.diffFormatted} against ${h1.name}, ${diff2.diffFormatted} versus ${h2.name}, ${diff3.diffFormatted} relative to ${h3.name}, and ${diff4.diffFormatted} compared to ${h4.name}. Remote teams frequently reserve early mornings or late afternoons for synchronous check-ins, relying on clear written documentation during asynchronous hours to keep progress continuous.`;
   } else if (v3 === 3) {
@@ -262,7 +262,7 @@ export function generateCityTimeReport(city: Place, now: DateTime = DateTime.now
     city,
     displayName,
     countryWithZone,
-    localTime,
+    localTimeIso: localTime.toISO() || '',
     formattedTime,
     formattedDate,
     weekday,

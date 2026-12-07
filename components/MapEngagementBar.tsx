@@ -101,6 +101,34 @@ interface TimeTravelScrubberProps {
   hiddenOnMobile?: boolean;
 }
 
+type AnimationSpeed = "slow" | "normal" | "fast";
+
+const SPEED_CONFIG: Record<AnimationSpeed, { label: string; intervalMs: number; stepMinutes: number }> = {
+  slow: { label: "Slow", intervalMs: 300, stepMinutes: 15 },
+  normal: { label: "1x", intervalMs: 150, stepMinutes: 30 },
+  fast: { label: "Fast", intervalMs: 75, stepMinutes: 45 },
+};
+
+export function DayNightLegend({ hidden = false }: { hidden?: boolean }) {
+  if (hidden) return null;
+  return (
+    <div
+      aria-label="Map day and night legend"
+      className="absolute top-14 right-3 md:top-4 md:right-4 z-[1001] bg-white/90 dark:bg-[#1a1a1a]/90 backdrop-blur-md border border-neutral-200/80 dark:border-white/10 rounded-full shadow-md px-3 py-1.5 flex items-center gap-3 text-xs font-medium text-neutral-800 dark:text-neutral-100 pointer-events-auto"
+    >
+      <span className="flex items-center gap-1.5">
+        <span className="w-3 h-3 rounded-full bg-white border border-neutral-400 shadow-2xs inline-block" aria-hidden="true" />
+        <span>Day</span>
+      </span>
+      <span className="w-px h-3.5 bg-neutral-300 dark:bg-neutral-700" aria-hidden="true" />
+      <span className="flex items-center gap-1.5">
+        <span className="w-3 h-3 rounded-full bg-[#0f172a] border border-neutral-500 shadow-2xs inline-block" aria-hidden="true" />
+        <span>Night</span>
+      </span>
+    </div>
+  );
+}
+
 export function TimeTravelScrubber({
   timeOffsetMinutes,
   onChangeOffset,
@@ -108,6 +136,7 @@ export function TimeTravelScrubber({
   hiddenOnMobile = false,
 }: TimeTravelScrubberProps) {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [speed, setSpeed] = useState<AnimationSpeed>("normal");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -116,13 +145,14 @@ export function TimeTravelScrubber({
 
   useEffect(() => {
     if (!isPlaying) return;
+    const { intervalMs, stepMinutes } = SPEED_CONFIG[speed];
     const id = setInterval(() => {
       onChangeOffset(
-        timeOffsetMinutes + 30 > 720 ? -720 : timeOffsetMinutes + 30
+        timeOffsetMinutes + stepMinutes > 720 ? -720 : timeOffsetMinutes + stepMinutes
       );
-    }, 150);
+    }, intervalMs);
     return () => clearInterval(id);
-  }, [isPlaying, timeOffsetMinutes, onChangeOffset]);
+  }, [isPlaying, speed, timeOffsetMinutes, onChangeOffset]);
 
   const targetDt = DateTime.now()
     .setZone(userTimezone || "UTC")
@@ -140,7 +170,7 @@ export function TimeTravelScrubber({
   return (
     <div
       aria-label="Interactive 24-hour map time travel"
-      className={`absolute bottom-4 left-14 md:left-16 z-[1001] bg-white/90 dark:bg-[#1a1a1a]/90 backdrop-blur-md border border-neutral-200/80 dark:border-white/10 rounded-2xl shadow-lg px-3 py-2 flex items-center gap-2.5 max-w-[calc(100%-120px)] sm:max-w-[360px] ${
+      className={`absolute bottom-4 left-14 md:left-16 z-[1001] bg-white/90 dark:bg-[#1a1a1a]/90 backdrop-blur-md border border-neutral-200/80 dark:border-white/10 rounded-2xl shadow-lg px-3 py-2 flex items-center gap-2.5 max-w-[calc(100%-80px)] sm:max-w-[460px] ${
         hiddenOnMobile ? "hidden md:flex" : "flex"
       }`}
     >
@@ -187,6 +217,33 @@ export function TimeTravelScrubber({
           aria-label="Scrub map time forward or backward 12 hours"
           className="w-full h-1.5 accent-[#E85D4E] cursor-pointer"
         />
+      </div>
+
+      {/* Speed selector: Slow / 1x / Fast */}
+      <div
+        role="group"
+        aria-label="Day and night animation speed"
+        className="flex items-center bg-neutral-100 dark:bg-neutral-800/90 rounded-lg p-0.5 shrink-0"
+      >
+        {(["slow", "normal", "fast"] as AnimationSpeed[]).map((key) => {
+          const active = speed === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setSpeed(key)}
+              aria-pressed={active}
+              title={`Set speed to ${SPEED_CONFIG[key].label}`}
+              className={`px-1.5 py-1 rounded-md text-[10px] font-semibold transition-colors cursor-pointer ${
+                active
+                  ? "bg-[#E85D4E] text-white shadow-2xs"
+                  : "text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white"
+              }`}
+            >
+              {SPEED_CONFIG[key].label}
+            </button>
+          );
+        })}
       </div>
 
       {(timeOffsetMinutes !== 0 || isPlaying) && (

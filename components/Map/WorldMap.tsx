@@ -310,7 +310,7 @@ export default function WorldMap({
       const copyMinus1: [number, number][] = base.map(([lat, lng]) => [lat, lng - 360]);
       const copy0: [number, number][] = base;
       const copyPlus1: [number, number][] = base.map(([lat, lng]) => [lat, lng + 360]);
-      const multiRings = [copy0, copyMinus1, copyPlus1];
+      const multiRings = [[copy0], [copyMinus1], [copyPlus1]];
 
       if (terminatorLayerRef.current) {
         terminatorLayerRef.current.setLatLngs(multiRings);
@@ -335,11 +335,11 @@ export default function WorldMap({
           [-360, 0, 360].forEach((offset) => {
             const lightMarker = L.circleMarker([city.lat, city.lng + offset], {
               radius: city.population > 3000000 ? 3.5 : 2.5,
-              fillColor: isDay ? "#facc15" : "#fde047",
-              fillOpacity: isDay ? 0.78 : 0.9,
-              color: isDay ? "#ca8a04" : "#fbbf24",
+              fillColor: isDay ? "#94a3b8" : "#fde047",
+              fillOpacity: isDay ? 0.28 : 0.9,
+              color: isDay ? "#64748b" : "#fbbf24",
               weight: 1,
-              opacity: isDay ? 0.65 : 0.75,
+              opacity: isDay ? 0.3 : 0.75,
               className: isDay ? "cursor-pointer" : "night-city-dot cursor-pointer",
             });
 

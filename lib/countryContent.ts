@@ -24,7 +24,7 @@ export interface CountryArticleReport {
 
 export function generateCountryArticle(country: Place): CountryArticleReport {
   const numZones = country.otherZones && country.otherZones.length > 0 ? 1 + country.otherZones.length : 1;
-  const daylight = computeAnnualDaylightRange(country.lat, country.lng);
+  const daylight = computeAnnualDaylightRange(country.lat, country.lng, country.timezone || "UTC");
   const holidays = getCountryPublicHolidays(country.countryIso, country.name);
   const holidayNames = holidays.slice(0, 3).map((h) => `${h.name} (${h.dateStr})`).join(", ");
 

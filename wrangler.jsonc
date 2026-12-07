@@ -11,7 +11,7 @@
     "binding": "ASSETS"
   },
   "vars": {
-    "NEXT_PUBLIC_SITE_URL": "https://timebridge.thisisrakesh21.workers.dev",
+    "NEXT_PUBLIC_SITE_URL": "https://daylineclock.com",
     "INDEX_WAVE": "1",
     "NEXT_PUBLIC_ENABLE_ADS": "false"
   }

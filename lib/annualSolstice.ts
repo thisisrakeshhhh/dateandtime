@@ -1,4 +1,5 @@
 import * as SunCalc from "suncalc";
+import { DateTime } from "luxon";
 
 export interface AnnualDaylightRange {
   longestDayFormatted: string;   // e.g. "15h 24m"
@@ -15,13 +16,14 @@ function formatDurationMinutes(mins: number): string {
   return `${h}h ${m}m`;
 }
 
-export function computeAnnualDaylightRange(lat: number, lng: number): AnnualDaylightRange {
+export function computeAnnualDaylightRange(lat: number, lng: number, timezone: string = "UTC"): AnnualDaylightRange {
   try {
-    const june21 = new Date(2026, 5, 21, 12, 0, 0);
-    const dec21 = new Date(2026, 11, 21, 12, 0, 0);
+    const june21 = DateTime.fromObject({ year: 2026, month: 6, day: 21, hour: 12 }, { zone: timezone }).toJSDate();
+    const dec21 = DateTime.fromObject({ year: 2026, month: 12, day: 21, hour: 12 }, { zone: timezone }).toJSDate();
 
     const timesJune = SunCalc.getTimes(june21, lat, lng);
     const timesDec = SunCalc.getTimes(dec21, lat, lng);
+    const summerTimes = lat >= 0 ? timesJune : timesDec;
 
     const durJuneMins = timesJune.sunset && timesJune.sunrise
       ? (timesJune.sunset.getTime() - timesJune.sunrise.getTime()) / 60000
@@ -40,11 +42,11 @@ export function computeAnnualDaylightRange(lat: number, lng: number): AnnualDayl
     return {
       longestDayFormatted: formatDurationMinutes(Math.max(60, Math.min(1440, maxMins))),
       shortestDayFormatted: formatDurationMinutes(Math.max(60, Math.min(1440, minMins))),
-      earliestSunrise: timesJune.sunrise && !isNaN(timesJune.sunrise.getTime())
-        ? timesJune.sunrise.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+      earliestSunrise: summerTimes.sunrise && !isNaN(summerTimes.sunrise.getTime())
+        ? DateTime.fromJSDate(summerTimes.sunrise).setZone(timezone).toFormat("h:mm a")
         : "5:30 AM",
-      latestSunset: timesJune.sunset && !isNaN(timesJune.sunset.getTime())
-        ? timesJune.sunset.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+      latestSunset: summerTimes.sunset && !isNaN(summerTimes.sunset.getTime())
+        ? DateTime.fromJSDate(summerTimes.sunset).setZone(timezone).toFormat("h:mm a")
         : "8:30 PM",
       solsticeDiffFormatted: formatDurationMinutes(diffMins),
       isConstantDaylight: isNearEquator || diffMins < 45,

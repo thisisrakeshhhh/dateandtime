@@ -41,7 +41,10 @@ export function calculateJetLagPlan(
   const arrivalUtc = departureUtc.plus({ hours: flightDurationHours });
   const arrivalLocal = arrivalUtc.setZone(destination.timezone);
 
-  const timeDiffMinutes = arrivalLocal.offset - departureLocal.offset;
+  let timeDiffMinutes = arrivalLocal.offset - departureLocal.offset;
+  // Normalize to shortest path [-12h, +12h] across the International Date Line
+  if (timeDiffMinutes > 720) timeDiffMinutes -= 1440;
+  if (timeDiffMinutes < -720) timeDiffMinutes += 1440;
   const absDiff = Math.abs(timeDiffMinutes);
   const diffHours = Math.floor(absDiff / 60);
   const diffMins = absDiff % 60;

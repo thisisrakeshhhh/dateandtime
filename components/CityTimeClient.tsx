@@ -19,19 +19,24 @@ interface WeatherData {
 export default function CityTimeClient({ report }: { report: CityTimeReport }) {
   const { city, displayName, countryWithZone, utcOffsetStr, isInDst, dstZoneAbbr, sunrise, sunset, solarNoon, differencesFromMajor, relatedLinks, articleSections } = report;
 
-  // Live ticking clock state
-  const [liveDt, setLiveDt] = useState<DateTime>(() => DateTime.now().setZone(city.timezone));
+  // Live ticking clock state (initialized from SSR localTimeIso to prevent hydration mismatch)
+  const [liveDt, setLiveDt] = useState<DateTime>(() => {
+    const parsed = report.localTimeIso ? DateTime.fromISO(report.localTimeIso, { zone: city.timezone }) : null;
+    return parsed && parsed.isValid ? parsed : DateTime.now().setZone(city.timezone);
+  });
   const [weather, setWeather] = useState<WeatherData | null>(null);
 
   useEffect(() => {
+    setLiveDt(DateTime.now().setZone(city.timezone));
     // 1-second interval to keep time live and never frozen
     const timer = setInterval(() => {
       setLiveDt(DateTime.now().setZone(city.timezone));
     }, 1000);
 
-    // Weather fetch
+    // Weather fetch with AbortController
+    const controller = new AbortController();
     if (city.lat && city.lng) {
-      fetch(`/api/weather?lat=${city.lat}&lng=${city.lng}`)
+      fetch(`/api/weather?lat=${city.lat}&lng=${city.lng}`, { signal: controller.signal })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (data && typeof data.tempC === 'number') {
@@ -39,11 +44,14 @@ export default function CityTimeClient({ report }: { report: CityTimeReport }) {
           }
         })
         .catch(() => {
-          // Weather is non-blocking
+          // Weather is non-blocking (also ignores AbortError on unmount)
         });
     }
 
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      controller.abort();
+    };
   }, [city.timezone, city.lat, city.lng]);
 
   const timeFormatted = liveDt.toFormat('hh:mm:ss a');

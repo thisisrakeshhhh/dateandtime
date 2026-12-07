@@ -4,6 +4,7 @@ import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { buildPageMetadata } from "@/lib/seo";
 import HomeClient from "@/components/HomeClient";
+import FaqBlock from "@/components/FaqBlock";
 import { Globe, Clock, Sun, PhoneCall, Compass, ArrowRight, ShieldCheck } from "lucide-react";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -36,6 +37,40 @@ export default function HomePage() {
     logo: `${siteConfig.siteUrl}/icon`,
   };
 
+  const webAppJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: `${siteConfig.name} World Clock & Time Zone Converter`,
+    url: siteConfig.siteUrl,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Any",
+    description: siteConfig.description,
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+
+  const homeFaqs = [
+    {
+      question: "How do I calculate the time difference between two cities or countries?",
+      answer: "Search or click any two places on the interactive Dayline map above. Dayline automatically uses the official IANA Time Zone Database to calculate the exact hour and minute offset, including half-hour and quarter-hour zones like India (+5:30) and Nepal (+5:45), plus live Daylight Saving Time changes.",
+    },
+    {
+      question: "What is the best time to call internationally?",
+      answer: "Dayline highlights the overlapping 9:00 AM – 9:00 PM awake window and 9:00 AM – 5:00 PM office overlap between both locations so you can schedule international calls and remote team meetings without waking anyone up.",
+    },
+    {
+      question: "How does the live day and night map work?",
+      answer: "The interactive map computes the Earth's real-time solar terminator from the sun's declination and Greenwich hour angle. Shaded dark areas show nighttime with glowing city lights, while bright areas show daytime. Use the bottom-left Play button and Slow/1x/Fast controls to animate 24 hours of daylight.",
+    },
+    {
+      question: "Can I convert EST, PST, GMT, UTC, and IST times directly?",
+      answer: "Yes. Visit the Abbreviation Converters directory (/converter) for instant side-by-side conversion tables between EST, EDT, PST, PDT, CST, GMT, UTC, CET, IST, JST, and AEST.",
+    },
+  ];
+
   return (
     <div className="w-full">
       <script
@@ -45,6 +80,10 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
       />
       {/* Interactive Leaflet Map & Comparator Client Component */}
       <HomeClient initialPlaceA={null} initialPlaceB={null} />
@@ -59,7 +98,7 @@ export default function HomePage() {
               World Clock & Timezone Authority
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
-              What Time Is It There? Real-Time World Clocks & Overlap Planner
+              World Clock, Time Zone Converter &amp; Live Day/Night Map
             </h1>
             <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
               Compare any two places on Earth with minute-accurate precision. Powered by the authoritative IANA Time Zone Database, live astronomical solar positioning, and bilateral calling window analysis.
@@ -215,7 +254,36 @@ export default function HomePage() {
                 <ArrowRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#E85D4E] group-hover:translate-x-0.5 transition-all" />
               </Link>
             </div>
+
+            {/* High-Intent Popular Corridors & Converters */}
+            <div className="mt-6 pt-5 border-t border-neutral-200/80 dark:border-neutral-800">
+              <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">
+                Popular Time Difference &amp; Converter Searches
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: "New York to London", href: "/time-difference/new-york-to-london" },
+                  { label: "US to India Time", href: "/time-difference/united-states-to-india" },
+                  { label: "EST to IST Converter", href: "/converter/est-to-ist" },
+                  { label: "PST to IST Converter", href: "/converter/pst-to-ist" },
+                  { label: "GMT to IST Converter", href: "/converter/gmt-to-ist" },
+                  { label: "Time in New York", href: "/what-time-is-it-in/new-york" },
+                  { label: "Time in London", href: "/what-time-is-it-in/london" },
+                  { label: "US Daylight Saving Time", href: "/daylight-saving-time/united-states" },
+                ].map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border border-neutral-200/80 dark:border-neutral-800 hover:border-[#E85D4E] hover:text-[#E85D4E] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
+
+          <FaqBlock faqs={homeFaqs} title="World Clock & Time Zone FAQ" />
         </div>
       </section>
     </div>

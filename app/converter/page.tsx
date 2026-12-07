@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   canonical: `${siteConfig.siteUrl}/converter`,
 });
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export default function ConverterHubPage() {
   const pairs = getAllAbbreviationPairs();

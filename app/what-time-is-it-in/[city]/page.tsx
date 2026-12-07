@@ -9,7 +9,7 @@ import top300Cities from '@/data/top300Cities.json';
 import CityTimeClient from '@/components/CityTimeClient';
 import { ChevronRight, Home } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = false;
 
 interface PageProps {
   params: Promise<{ city: string }>;

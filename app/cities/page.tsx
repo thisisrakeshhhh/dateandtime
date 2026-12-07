@@ -6,7 +6,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import CitiesDirectoryClient from '@/components/CitiesDirectoryClient';
 import { ChevronRight, Home, Globe } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `World Cities Live Clocks Directory | ${siteConfig.name}`,

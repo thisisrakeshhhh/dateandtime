@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/config';
 import { buildPageMetadata } from '@/lib/seo';
 import { ChevronRight, Home, Globe, Layers, ArrowRight } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `World Countries & Time Zones Directory | ${siteConfig.name}`,

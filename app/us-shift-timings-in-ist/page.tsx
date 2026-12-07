@@ -8,7 +8,7 @@ import AdSlot from "@/components/AdSlot";
 import FaqBlock from "@/components/FaqBlock";
 import { ChevronRight, AlertTriangle, ShieldCheck } from "lucide-react";
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "US Shift Timings in IST | Typical Hours, DST Changes & Survival Guide",

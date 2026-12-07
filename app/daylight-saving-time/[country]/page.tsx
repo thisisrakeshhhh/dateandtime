@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/config';
 import { buildPageMetadata } from '@/lib/seo';
 import { ChevronRight, Home, Clock, Calendar, ArrowRight, ShieldCheck, Sun, Moon } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = false;
 
 interface PageProps {
   params: Promise<{ country: string }>;

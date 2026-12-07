@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/config';
 import { buildPageMetadata } from '@/lib/seo';
 import { ChevronRight, Home, ArrowRight, PhoneCall, Clock, Compass } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Global Time Corridors Directory (298 Routes) | ${siteConfig.name}`,

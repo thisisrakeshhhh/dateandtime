@@ -30,7 +30,7 @@ interface PageProps {
 }
 
 export const dynamicParams = true;
-export const revalidate = 60;
+export const revalidate = false;
 
 export async function generateStaticParams() {
   const pairs = getAllAbbreviationPairs();

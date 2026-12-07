@@ -26,7 +26,7 @@ interface PageProps {
   params: Promise<{ pair: string }>;
 }
 
-export const revalidate = 60;
+export const revalidate = false;
 
 function parseFromParam(pairParam: string): { toSlug: string; fromSlug: string } | null {
   const parts = pairParam.split("-from-");

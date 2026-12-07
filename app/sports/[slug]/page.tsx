@@ -14,7 +14,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import SportsEventClient from '@/components/SportsEventClient';
 import { ChevronRight, Home } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = false;
 
 interface PageProps {
   params: Promise<{ slug: string }>;

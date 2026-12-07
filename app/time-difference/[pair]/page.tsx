@@ -32,7 +32,7 @@ interface PageProps {
   params: Promise<{ pair: string }>;
 }
 
-export const revalidate = 60;
+export const revalidate = false;
 
 function parsePairParam(pairParam: string): { fromSlug: string; toSlug: string } | null {
   const parts = pairParam.split("-to-");

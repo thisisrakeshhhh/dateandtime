@@ -8,7 +8,7 @@ import AdSlot from "@/components/AdSlot";
 import FaqBlock from "@/components/FaqBlock";
 import { ChevronRight, Briefcase } from "lucide-react";
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export const metadata: Metadata = buildPageMetadata({
   title: "UK Shift Timings in IST | British Shift Hours, BST Shifts & Guide",

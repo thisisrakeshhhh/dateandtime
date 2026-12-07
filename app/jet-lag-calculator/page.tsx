@@ -5,7 +5,7 @@ import { siteConfig } from '@/lib/config';
 import { buildPageMetadata } from '@/lib/seo';
 import { ChevronRight, Home, Plane } from 'lucide-react';
 
-export const revalidate = 60;
+export const revalidate = false;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Jet Lag Calculator & Adaptation Schedule | ${siteConfig.name}`,

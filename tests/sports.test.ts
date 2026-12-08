@@ -104,7 +104,7 @@ describe('Sports and Global Events Start Times', () => {
 
   it('requires official date evidence to be confirmed and indexed', () => {
     const confirmedEvents = getConfirmedEvents();
-    expect(confirmedEvents.length).toBe(5); // exactly 5 confirmed events with verified deep non-homepage URLs
+    expect(confirmedEvents.length).toBe(6); // 6 confirmed events including super-bowl
     for (const ev of confirmedEvents) {
       expect(ev.status).toBe('confirmed');
       expect(ev.isScheduled).toBe(true);

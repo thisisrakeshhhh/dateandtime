@@ -77,11 +77,11 @@ export default function ShiftConverterClient({
   });
 
   const [workDays, setWorkDays] = useState<string[]>(["Mon", "Tue", "Wed", "Thu", "Fri"]);
-  const [dateIso, setDateIso] = useState<string>("2026-06-15");
+  const [dateIso, setDateIso] = useState<string | null>(null);
 
   const [copied, setCopied] = useState<boolean>(false);
 
-  // Read URL search params or today's date on mount (avoids static-build SSR hydration mismatch)
+  // Read URL search params or user's LOCAL date on mount (avoids SSR hydration mismatch)
   useEffect(() => {
     if (typeof window !== "undefined") {
       if (window.location.search) {
@@ -98,23 +98,28 @@ export default function ShiftConverterClient({
           }
         } catch {}
       }
-      setDateIso(new Date().toISOString().split("T")[0]);
+      const now = new Date();
+      const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      setDateIso(localIso);
     }
   }, []);
 
-  const shiftInput: ShiftInput = useMemo(() => ({
-    startTime,
-    endTime,
-    shiftZone,
-    clientCountrySlug: clientCountry,
-    workDays,
-    dateIso,
-  }), [startTime, endTime, shiftZone, clientCountry, workDays, dateIso]);
+  const shiftInput: ShiftInput | null = useMemo(() => {
+    if (!dateIso) return null;
+    return {
+      startTime,
+      endTime,
+      shiftZone,
+      clientCountrySlug: clientCountry,
+      workDays,
+      dateIso,
+    };
+  }, [startTime, endTime, shiftZone, clientCountry, workDays, dateIso]);
 
-  const analysis = useMemo(() => calculateShiftAnalysis(shiftInput), [shiftInput]);
+  const analysis = useMemo(() => (shiftInput ? calculateShiftAnalysis(shiftInput) : null), [shiftInput]);
 
   function handleShare() {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !shiftInput) return;
     const queryString = encodeShiftToParams(shiftInput);
     const fullUrl = `${window.location.origin}${window.location.pathname}?${queryString}`;
     navigator.clipboard.writeText(fullUrl).then(() => {
@@ -290,7 +295,7 @@ export default function ShiftConverterClient({
             </span>
             <input
               type="date"
-              value={dateIso}
+              value={dateIso ?? ""}
               onChange={(e) => setDateIso(e.target.value)}
               className="px-2.5 py-1 rounded-lg bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 text-xs font-mono text-neutral-800 dark:text-neutral-200 focus:outline-none focus:border-[#E85D4E]"
             />
@@ -301,7 +306,7 @@ export default function ShiftConverterClient({
             <button
               onClick={() => setSeason("winter")}
               className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
-                dateIso.includes("-01-")
+                (dateIso ?? "").includes("-01-")
                   ? "bg-neutral-800 text-white dark:bg-white dark:text-neutral-900"
                   : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
               }`}
@@ -311,7 +316,7 @@ export default function ShiftConverterClient({
             <button
               onClick={() => setSeason("summer")}
               className={`px-2.5 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
-                dateIso.includes("-07-")
+                (dateIso ?? "").includes("-07-")
                   ? "bg-neutral-800 text-white dark:bg-white dark:text-neutral-900"
                   : "bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
               }`}
@@ -348,6 +353,12 @@ export default function ShiftConverterClient({
       </div>
 
       {/* 2. Key Metrics Banner */}
+      {!analysis ? (
+        <div className="p-6 rounded-2xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-white/[0.08] text-center text-xs text-neutral-500">
+          Loading shift calculations for your local date...
+        </div>
+      ) : (
+      <>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-xl bg-white dark:bg-[#181818] border border-neutral-200/80 dark:border-white/[0.08] shadow-2xs">
           <span className="text-[11px] font-medium text-neutral-400 uppercase tracking-wider block">
@@ -477,6 +488,8 @@ export default function ShiftConverterClient({
           When client countries switch between Standard Time and Daylight Saving Time (typically in March and November), remote teams in fixed-offset zones (such as India Standard Time) must adjust their working hours by 1 hour to retain the same client overlap.
         </p>
       </div>
+      </>
+      )}
     </div>
   );
 }

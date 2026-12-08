@@ -160,7 +160,7 @@ export default function SportsEventClient({ report }: { report: SportsEventRepor
                 </div>
                 {report.timePrecision === 'approx' && (
                   <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
-                    Start time is approximate
+                    Start time is approximate and will be updated when officially announced.
                   </span>
                 )}
                 {report.timePrecision === 'typical' && (

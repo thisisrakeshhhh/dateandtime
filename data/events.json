@@ -3,21 +3,21 @@
     "slug": "super-bowl",
     "name": "Super Bowl LXI (NFL Championship)",
     "sport": "American Football",
-    "venueCity": "Los Angeles",
+    "venueCity": "Inglewood",
     "venueCountry": "United States",
     "hostTimezone": "America/Los_Angeles",
-    "scheduledStartIso": "",
+    "scheduledStartIso": "2027-02-14T15:30:00",
     "timePrecision": "approx",
-    "status": "tbc",
-    "isScheduled": false,
+    "status": "confirmed",
+    "isScheduled": true,
     "evidence": {
-      "found": false,
-      "dateText": "",
+      "found": true,
+      "dateText": "February 14, 2027 at 3:30 PM PST (SoFi Stadium, Inglewood)",
       "pageUrl": "https://www.nfl.com/super-bowl/",
-      "checkDate": "2026-11-23"
+      "checkDate": "2026-12-08"
     },
-    "lastUpdated": "2026-11-23",
-    "lastChecked": "2026-11-23",
+    "lastUpdated": "2026-12-08",
+    "lastChecked": "2026-12-08",
     "source": "NFL.com Official Future Super Bowl Sites",
     "sourceUrl": "https://www.nfl.com/super-bowl/",
     "description": "The annual championship game of the National Football League (NFL) at SoFi Stadium in Inglewood, California.",
@@ -54,7 +54,7 @@
     "venueCity": "London",
     "venueCountry": "United Kingdom",
     "hostTimezone": "Europe/London",
-    "scheduledStartIso": "2027-07-11T14:00:00",
+    "scheduledStartIso": "2027-07-11T16:00:00",
     "timePrecision": "typical",
     "status": "confirmed",
     "isScheduled": true,
@@ -69,7 +69,7 @@
     "source": "AELTC Wimbledon Official Future Dates",
     "sourceUrl": "https://www.wimbledon.com/en_GB/the_championships/dates",
     "description": "The Gentlemen's Singles Championship final on Centre Court at the All England Club in Wimbledon.",
-    "overview": "The 150th anniversary edition of The Championships concludes on Centre Court. The Gentlemen's Singles Final starts at 14:00 BST to decide the Challenge Cup champion."
+    "overview": "The 150th anniversary edition of The Championships concludes on Centre Court. The Gentlemen's Singles Final starts at 16:00 BST to decide the Challenge Cup champion."
   },
   {
     "slug": "wimbledon-womens-final",
@@ -78,7 +78,7 @@
     "venueCity": "London",
     "venueCountry": "United Kingdom",
     "hostTimezone": "Europe/London",
-    "scheduledStartIso": "2027-07-10T14:00:00",
+    "scheduledStartIso": "2027-07-10T16:00:00",
     "timePrecision": "typical",
     "status": "confirmed",
     "isScheduled": true,
@@ -93,7 +93,7 @@
     "source": "AELTC Wimbledon Official Future Dates",
     "sourceUrl": "https://www.wimbledon.com/en_GB/the_championships/dates",
     "description": "The Ladies' Singles Championship final played on Centre Court at Wimbledon.",
-    "overview": "Contested on the final Saturday of the Wimbledon fortnight, the Ladies' Singles Final awards the Venus Rosewater Dish on Centre Court starting at 14:00 British Summer Time."
+    "overview": "Contested on the final Saturday of the Wimbledon fortnight, the Ladies' Singles Final awards the Venus Rosewater Dish on Centre Court starting at 16:00 British Summer Time."
   },
   {
     "slug": "masters-tournament-final-round",

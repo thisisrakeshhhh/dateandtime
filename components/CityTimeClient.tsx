@@ -4,17 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { DateTime } from 'luxon';
 import { CityTimeReport } from '@/lib/cityTime';
-import { Sun, Moon, Sunrise, Sunset, Clock, Globe, ArrowRight, ShieldCheck, Thermometer } from 'lucide-react';
-
-interface WeatherData {
-  tempC?: number;
-  tempF?: number;
-  condition?: string;
-  label?: string;
-  isPlaceholder?: boolean;
-  humidity?: number;
-  windKmh?: number;
-}
+import { Sun, Moon, Sunrise, Sunset, Clock, Globe, ArrowRight, ShieldCheck } from 'lucide-react';
 
 export default function CityTimeClient({ report }: { report: CityTimeReport }) {
   const { city, displayName, countryWithZone, utcOffsetStr, isInDst, dstZoneAbbr, sunrise, sunset, solarNoon, differencesFromMajor, relatedLinks, articleSections } = report;
@@ -24,7 +14,6 @@ export default function CityTimeClient({ report }: { report: CityTimeReport }) {
     const parsed = report.localTimeIso ? DateTime.fromISO(report.localTimeIso, { zone: city.timezone }) : null;
     return parsed && parsed.isValid ? parsed : DateTime.now().setZone(city.timezone);
   });
-  const [weather, setWeather] = useState<WeatherData | null>(null);
 
   useEffect(() => {
     setLiveDt(DateTime.now().setZone(city.timezone));
@@ -33,26 +22,10 @@ export default function CityTimeClient({ report }: { report: CityTimeReport }) {
       setLiveDt(DateTime.now().setZone(city.timezone));
     }, 1000);
 
-    // Weather fetch with AbortController
-    const controller = new AbortController();
-    if (city.lat && city.lng) {
-      fetch(`/api/weather?lat=${city.lat}&lng=${city.lng}`, { signal: controller.signal })
-        .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (data && typeof data.tempC === 'number') {
-            setWeather(data);
-          }
-        })
-        .catch(() => {
-          // Weather is non-blocking (also ignores AbortError on unmount)
-        });
-    }
-
     return () => {
       clearInterval(timer);
-      controller.abort();
     };
-  }, [city.timezone, city.lat, city.lng]);
+  }, [city.timezone]);
 
   const timeFormatted = liveDt.toFormat('hh:mm:ss a');
   const dateFormatted = liveDt.toFormat('cccc, MMMM d, yyyy');
@@ -109,8 +82,8 @@ export default function CityTimeClient({ report }: { report: CityTimeReport }) {
           </div>
         </div>
 
-        {/* Quick Metrics Bar: Sunrise, Sunset, Solar Noon, Weather */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8">
+        {/* Quick Metrics Bar: Sunrise, Sunset, Solar Noon */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
           <div className="p-3.5 rounded-xl bg-card border border-theme">
             <div className="flex items-center gap-1.5 text-xs text-muted mb-1">
               <Sunrise className="w-4 h-4 text-amber-500" />
@@ -133,18 +106,6 @@ export default function CityTimeClient({ report }: { report: CityTimeReport }) {
               <span>Solar Noon</span>
             </div>
             <div className="text-sm font-semibold text-foreground font-mono">{solarNoon}</div>
-          </div>
-
-          <div className="p-3.5 rounded-xl bg-card border border-theme">
-            <div className="flex items-center gap-1.5 text-xs text-muted mb-1">
-              <Thermometer className="w-4 h-4 text-sky-500" />
-              <span>{weather?.label || (weather?.isPlaceholder ? `Typical weather in ${DateTime.now().toFormat('LLLL')}` : 'Weather')}</span>
-            </div>
-            <div className="text-sm font-semibold text-foreground">
-              {weather && typeof weather.tempC === 'number'
-                ? `${Math.round(weather.tempC)}°C (${Math.round((weather.tempC * 9) / 5 + 32)}°F)`
-                : 'Seasonal baseline'}
-            </div>
           </div>
         </div>
       </div>

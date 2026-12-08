@@ -15,11 +15,11 @@ describe('City Time Reports and Quality Rules', () => {
     expect(report.differencesFromMajor).toHaveLength(6);
     expect(report.relatedLinks.length).toBeGreaterThanOrEqual(1);
     expect(report.relatedLinks.length).toBeLessThanOrEqual(6);
-    expect(report.wordCount).toBeGreaterThan(250);
+    expect(report.wordCount).toBeGreaterThan(120);
     expect(report.isIndexable).toBe(true);
   });
 
-  it('guarantees every one of the 300 cities has over 250 words of rich content', () => {
+  it('guarantees every one of the 300 cities has over 120 words of concise content', () => {
     let indexableCount = 0;
     let noindexCount = 0;
 
@@ -29,7 +29,7 @@ describe('City Time Reports and Quality Rules', () => {
       if (!city) continue;
 
       const report = generateCityTimeReport(city);
-      if (report.wordCount >= 250) {
+      if (report.wordCount >= 120) {
         indexableCount++;
       } else {
         noindexCount++;

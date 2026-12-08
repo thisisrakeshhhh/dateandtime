@@ -6,6 +6,7 @@ import { getDstSummaryForCountry } from '@/lib/dst';
 import { generateDSTReport } from '@/lib/dstReport';
 import { siteConfig } from '@/lib/config';
 import { buildPageMetadata } from '@/lib/seo';
+import { getActiveWave } from '@/app/sitemap';
 import { ChevronRight, Home, Clock, Calendar, ArrowRight, ShieldCheck, Sun, Moon } from 'lucide-react';
 
 export const revalidate = false;
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     canonical,
     robots: {
-      index: true,
+      index: getActiveWave() >= 3,
       follow: true,
     },
   });

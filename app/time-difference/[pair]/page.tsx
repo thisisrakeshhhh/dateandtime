@@ -81,10 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const article = generatePairArticle(placeA, placeB, diff, bestTime, dist);
 
-  const popular = getPopularPairs();
-  const pairEntry = popular.find((p) => p.from === slugs.fromSlug && p.to === slugs.toSlug);
-  const canonicalPair = pairEntry?.canonicalPair || `${placeA.slug}-to-${placeB.slug}`;
-  const pageUrl = `${siteConfig.siteUrl}/time-difference/${canonicalPair}`;
+  const pageUrl = `${siteConfig.siteUrl}/time-difference/${placeA.slug}-to-${placeB.slug}`;
 
   return {
     title: article.metaTitle,
@@ -200,7 +197,13 @@ export default async function TimeDifferencePage({ params }: PageProps) {
       <PairClientView placeA={placeA} placeB={placeB} />
 
       {/* 12-Month Difference Through the Year Visual Strip */}
-      <YearDifferenceStrip fromName={shortA} toName={shortB} profile={annualProfile} />
+      <YearDifferenceStrip
+        fromName={shortA}
+        toName={shortB}
+        fromZone={placeA.timezone}
+        toZone={placeB.timezone}
+        profile={annualProfile}
+      />
 
       {/* AdSlot */}
       <div className="my-6">

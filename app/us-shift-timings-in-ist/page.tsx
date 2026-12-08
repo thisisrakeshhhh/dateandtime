@@ -11,9 +11,9 @@ import { ChevronRight, AlertTriangle, ShieldCheck } from "lucide-react";
 export const revalidate = false;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "US Shift Timings in IST | Typical Hours, DST Changes & Survival Guide",
+  title: "US Shift Timings in IST (EST & PST)",
   description:
-    "Comprehensive guide to US shift timings in India (IST): standard Eastern, Central, and Pacific working hours, how Daylight Saving Time (DST) alters your login schedule by 1 hour, and practical tips for night shift wellness.",
+    "Guide to US shift timings in India (IST): Eastern, Central, and Pacific working hours, how Daylight Saving Time (DST) shifts your schedule by 1 hour, and practical night-shift tips.",
   canonical: `${siteConfig.siteUrl}/us-shift-timings-in-ist`,
 });
 
@@ -93,13 +93,13 @@ export default function UsShiftTimingsInIstPage() {
           <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#E85D4E]/10 text-[#E85D4E]">
             Workplace Guide
           </span>
-          <span className="text-xs text-neutral-400">· Updated for 2026 Daylight Saving Transitions</span>
+          <span className="text-xs text-neutral-400">· Updated for Daylight Saving Transitions</span>
         </div>
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-neutral-900 dark:text-white">
-          US Shift Timings in IST: Schedules, DST Shifts & Practical Guide
+          US Shift Timings in IST: Schedules, DST Shifts &amp; Practical Guide
         </h1>
         <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-2 max-w-3xl leading-relaxed">
-          Over 4 million Indian professionals work in offshore engineering, product operations, and customer support catering directly to United States enterprises. Here is an exact breakdown of typical US shift schedules in Indian Standard Time (IST), how Daylight Saving Time (DST) alters your login clock by 60 minutes, and proven strategies to thrive on night shifts.
+          Indian engineering, operations, and support teams working with United States clients follow schedules aligned to US regional time zones. Here is an exact breakdown of US shift schedules in Indian Standard Time (IST), how Daylight Saving Time (DST) shifts your login clock by 60 minutes, and practical tips for night shifts.
         </p>
       </div>
 
@@ -198,7 +198,7 @@ export default function UsShiftTimingsInIstPage() {
               2. Darken Your Bedroom
             </h3>
             <p>
-              Invest in high-grade 100% blackout curtains and an eye mask. Ambient daylight suppresses melatonin production in the pineal gland, interrupting deep REM recovery cycles.
+              Use blackout curtains and an eye mask to block bright daytime sunlight so you can get uninterrupted rest during the day.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-neutral-50 dark:bg-neutral-900">
@@ -206,7 +206,7 @@ export default function UsShiftTimingsInIstPage() {
               3. Midnight Nutrition
             </h3>
             <p>
-              Avoid heavy carb-loaded meals between 1:00 AM and 4:00 AM when digestive metabolic enzymes are lowest. Prefer protein snacks, nuts, and adequate hydration over high-sugar energy drinks.
+              Keep late-night meals light and easy to digest between 1:00 AM and 4:00 AM. Prefer water, light snacks, and nuts over heavy meals or sugary energy drinks.
             </p>
           </div>
         </div>
@@ -214,6 +214,16 @@ export default function UsShiftTimingsInIstPage() {
 
       {/* FAQ Block */}
       <FaqBlock faqs={FAQS} />
+
+      {/* Author Box */}
+      <section className="p-5 sm:p-6 rounded-2xl bg-neutral-50 dark:bg-[#181818] border border-neutral-200/80 dark:border-white/[0.08]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1">
+          About the Author
+        </p>
+        <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          Built and maintained by Rakesh, a BCA student and full-stack developer from Mohali, India, who works night shifts for a US-facing process.
+        </p>
+      </section>
     </div>
   );
 }

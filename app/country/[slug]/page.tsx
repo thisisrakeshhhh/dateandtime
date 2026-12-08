@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getCountries, getCountryBySlug, getPopularPairs, getPlaceBySlug } from "@/lib/places";
 import { getPlaceTimeInfo } from "@/lib/time";
 import { siteConfig } from "@/lib/config";
+import { getActiveWave } from "@/app/sitemap";
 import LiveClock from "@/components/LiveClock";
 import WorldMapContainer from "@/components/Map";
 import AdSlot from "@/components/AdSlot";
@@ -38,6 +39,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    robots: {
+      index: getActiveWave() >= 3,
+      follow: true,
+    },
     alternates: {
       canonical: pageUrl,
     },

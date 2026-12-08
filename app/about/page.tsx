@@ -12,7 +12,6 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function AboutPage() {
-  const ownerName = process.env.NEXT_PUBLIC_OWNER_NAME?.trim() || "an independent developer";
   return (
     <div className="max-w-4xl mx-auto space-y-8 py-4">
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-neutral-500">
@@ -93,9 +92,7 @@ export default function AboutPage() {
             Operator &amp; Contact Information
           </h2>
           <p>
-            {siteConfig.name} is owned, developed, and maintained by <strong>{ownerName}</strong> as an
-            independent web utility dedicated to accurate world time calculation and astronomical visualization.
-            We do not represent a multinational corporation or create fictitious executive credentials.
+            {siteConfig.name} is built and maintained by Rakesh, a BCA student and full-stack developer from Mohali, India, who works night shifts for a US-facing process.
           </p>
           <p>
             All computations rely transparently on the public IANA Time Zone Database (tzdata), celestial

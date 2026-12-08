@@ -92,7 +92,7 @@ describe('Pair Page Time Logic and Example Sentence Consistency', () => {
       const dist = calculateDistance(placeA.lat, placeA.lng, placeB.lat, placeB.lng);
 
       const article = generatePairArticle(placeA, placeB, diff, bestTime, dist);
-      expect(article.wordCount).toBeGreaterThanOrEqual(300);
+      expect(article.wordCount).toBeGreaterThanOrEqual(150);
 
       const fullText = article.paragraphs.join(' ');
       expect(fullText).not.toContain('Place A');

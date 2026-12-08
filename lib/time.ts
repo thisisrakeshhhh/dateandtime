@@ -570,6 +570,7 @@ export interface AnnualSwingEvent {
 
 export interface AnnualTimeDifferenceProfile {
   year: number;
+  rangeLabel: string;
   isConstantYearRound: boolean;
   minDiffMinutes: number;
   maxDiffMinutes: number;
@@ -598,34 +599,42 @@ export function getAnnualTimeDifferenceProfile(
   referenceDate: DateTime = DateTime.now()
 ): AnnualTimeDifferenceProfile {
   const year = referenceDate.year;
-  const currentMonth = referenceDate.month;
+  const startMonth = referenceDate.startOf("month");
+  const endMonth = startMonth.plus({ months: 11 });
+  const rangeLabel =
+    startMonth.year === endMonth.year
+      ? `${startMonth.year}`
+      : `${startMonth.toFormat("LLL yyyy")} – ${endMonth.toFormat("LLL yyyy")}`;
+
   const months: MonthlyOffsetEntry[] = [];
 
-  for (let m = 1; m <= 12; m++) {
-    const sampleUtc = DateTime.utc(year, m, 15, 12, 0, 0);
+  for (let i = 0; i < 12; i++) {
+    const targetMonth = startMonth.plus({ months: i });
+    const sampleUtc = DateTime.utc(targetMonth.year, targetMonth.month, 15, 12, 0, 0);
     const dFrom = sampleUtc.setZone(fromZone);
     const dTo = sampleUtc.setZone(toZone);
     const diffMinutes = (dTo.isValid ? dTo.offset : 0) - (dFrom.isValid ? dFrom.offset : 0);
     months.push({
-      monthIndex: m,
+      monthIndex: targetMonth.month,
       monthShort: sampleUtc.toFormat("LLL"),
       diffMinutes,
       diffLabel: formatSignedDiffShort(diffMinutes),
-      isCurrentMonth: m === currentMonth,
+      isCurrentMonth: i === 0,
     });
   }
 
-  // Scan day-by-day across the year to catch exact DST mismatch & swing dates
+  // Scan day-by-day across the next 12 months to catch exact DST mismatch & swing dates
   const swings: AnnualSwingEvent[] = [];
   let minDiff = Infinity;
   let maxDiff = -Infinity;
   let prevDiff: number | null = null;
 
-  const startOfYear = DateTime.utc(year, 1, 1, 12, 0, 0);
-  const daysInYear = startOfYear.daysInYear;
+  const scanStart = DateTime.utc(startMonth.year, startMonth.month, 1, 12, 0, 0);
+  const scanEnd = scanStart.plus({ months: 12 });
+  const totalDays = Math.round(scanEnd.diff(scanStart, "days").days);
 
-  for (let d = 0; d < daysInYear; d++) {
-    const cursor = startOfYear.plus({ days: d });
+  for (let d = 0; d < totalDays; d++) {
+    const cursor = scanStart.plus({ days: d });
     const dFrom = cursor.setZone(fromZone);
     const dTo = cursor.setZone(toZone);
     const diff = (dTo.isValid ? dTo.offset : 0) - (dFrom.isValid ? dFrom.offset : 0);
@@ -648,6 +657,7 @@ export function getAnnualTimeDifferenceProfile(
 
   return {
     year,
+    rangeLabel,
     isConstantYearRound: minDiff === maxDiff,
     minDiffMinutes: minDiff,
     maxDiffMinutes: maxDiff,

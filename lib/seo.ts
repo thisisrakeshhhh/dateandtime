@@ -117,7 +117,7 @@ export function generatePairArticle(
     } else if (v % 3 === 1) {
       p1 = `Clocks in ${shortB} are positioned ${dur} ahead of ${shortA}. ${example.sentence} As the sun rises earlier across ${shortB}, standard morning office hours and trading sessions are already well underway while ${shortA} is just beginning its working day. Being mindful of this forward gap prevents late-day communication bottlenecks.`;
     } else {
-      p1 = `Local time in ${shortB} runs ${dur} ahead of ${shortA}. ${example.sentence} Since ${shortB} sits eastward along global time meridians, business hours conclude sooner there than in ${shortA}. Planning time-sensitive interactions around this offset ensures prompt turnarounds.`;
+      p1 = `Local time in ${shortB} runs ${dur} ahead of ${shortA}. ${example.sentence} Since ${shortB} sits eastward, business hours start and end earlier than in ${shortA}.`;
     }
   } else {
     const h = diff.hoursPart;
@@ -171,33 +171,14 @@ export function generatePairArticle(
     }
   }
 
-  // Paragraph 5: Workflow Coordination, Asynchronous Handoffs & Meeting Etiquette
+  // Paragraph 5: Concise Overlap Summary (fact-driven, no generic async filler)
   let p5 = "";
-  const v5 = (v + 13) % 3;
   if (diff.isSameTime || Math.abs(diff.diffMinutes) <= 120) {
-    if (v5 === 0) {
-      p5 = `Because ${shortA} and ${shortB} share nearly identical working schedules with negligible time delta, distributed teams can collaborate in real time throughout normal business hours. Urgent messages, instant messaging pings, and agile sprint ceremonies can occur spontaneously without risk of contacting counterparts outside their standard workday. To maximize focus, teams can designate shared synchronous collaboration blocks in the mid-morning and reserve early afternoons for uninterrupted deep work.`;
-    } else if (v5 === 1) {
-      p5 = `With minimal or zero clock divergence between ${shortA} and ${shortB}, cross-regional operations experience the convenience of synchronized operating hours. Real-time chat, customer escalations, and spontaneous team syncs take place with minimal friction during regular daylight periods. Co-located remote teams can capitalize on this alignment by establishing core focus hours alongside open collaboration channels.`;
-    } else {
-      p5 = `A close clock alignment between ${shortA} and ${shortB} facilitates seamless bilateral commerce and spontaneous communications. Daily standups and client reviews fit naturally into standard corporate calendars without requiring overtime or anti-social shifts. Establishing disciplined communication norms ensures that high responsiveness does not detract from deep analytical tasks.`;
-    }
-  } else if (Math.abs(diff.diffMinutes) <= 420) {
-    if (v5 === 0) {
-      p5 = `Navigating a moderate time difference between ${shortA} and ${shortB} requires strategic daily calendar management. With working hours partially overlapping, morning hours in one location naturally align with afternoon or end-of-day wrap-ups in the other. Successful cross-border operations typically schedule all synchronous video calls and critical status reviews during this golden overlap window, utilizing the remaining solo hours for focused execution and autonomous task completion.`;
-    } else if (v5 === 1) {
-      p5 = `Operating with a moderate time gap across the ${shortA} to ${shortB} corridor rewards structured calendar boundaries. Partial workday concurrency allows teams to conduct key decisions and status calls during their shared mid-day transition, leaving independent solo blocks during the morning or evening for focused development and review.`;
-    } else {
-      p5 = `Managing workflows across ${shortA} and ${shortB} benefits from intentional scheduling around the shared shift transition. Teams maximize efficiency by reserving the brief mutual business window for collaborative problem-solving, relying on autonomous progress and documented next steps during non-overlapping periods.`;
-    }
+    p5 = `With only a ${Math.abs(diff.diffMinutes)} minute offset between ${shortA} and ${shortB}, standard 9:00 AM to 5:00 PM workdays align almost completely.`;
+  } else if (bestTime.hasOfficeOverlap) {
+    p5 = `${shortA} and ${shortB} share ${bestTime.officeFormattedDuration} of overlapping 9:00 AM to 5:00 PM business hours (${bestTime.officeWindowFrom} in ${shortA}).`;
   } else {
-    if (v5 === 0) {
-      p5 = `Operating across an extensive time divide between ${shortA} and ${shortB} necessitates an asynchronous-first communication strategy. Rather than forcing late-night or dawn meetings that induce fatigue, high-performing organizations rely on structured documentation, recorded loom briefs, and clear end-of-day handoff logs. Work finished in ${shortA} can be reviewed and advanced in ${shortB} while the initial team sleeps, creating a resilient 24-hour continuous development cycle when managed effectively.`;
-    } else if (v5 === 1) {
-      p5 = `Bridging the wide time separation between ${shortA} and ${shortB} is best achieved through robust asynchronous operational practices. High-velocity distributed teams replace disruptive off-hours phone calls with comprehensive ticket updates, video summaries, and clear acceptance criteria. Tasks completed in ${shortA} are seamlessly transitioned to ${shortB} for overnight progress.`;
-    } else {
-      p5 = `Navigating large time splits between ${shortA} and ${shortB} requires prioritizing written handoffs over live meetings. By maintaining transparent task tracking and recorded walkthroughs, organizations convert the broad longitudinal gap into an effective round-the-clock development cycle across both territories.`;
-    }
+    p5 = `With a ${Math.abs(diff.diffMinutes) / 60} hour separation between ${shortA} and ${shortB}, standard 9:00 AM to 5:00 PM office hours do not overlap directly.`;
   }
 
   // Paragraph 6: Precision Timekeeping Standards & IANA Zone Identifiers

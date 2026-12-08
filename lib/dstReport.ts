@@ -44,7 +44,7 @@ export function generateDSTReport(country: Place): DSTReport {
   const sections: DSTReportSection[] = [];
 
   // Section 1: Overview and statutory policy (each branch ~80 words)
-  const schedTitle = `Daylight Saving Time Regulations & 2026 Schedule in ${country.name}`;
+  const schedTitle = `Daylight Saving Time Regulations & Clock Schedule in ${country.name}`;
   let schedText = "";
   if (hasDst && nextChange) {
     if (v1 === 0) {

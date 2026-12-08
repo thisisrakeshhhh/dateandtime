@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getPlaceBySlug, formatPlaceWithZone } from '@/lib/places';
+import { getCityBySlug, formatPlaceWithZone } from '@/lib/places';
 import { generateCityTimeReport } from '@/lib/cityTime';
 import { siteConfig } from '@/lib/config';
 import { buildPageMetadata } from '@/lib/seo';
+import { getActiveWave } from '@/app/sitemap';
 import top300Cities from '@/data/top300Cities.json';
 import CityTimeClient from '@/components/CityTimeClient';
 import { ChevronRight, Home } from 'lucide-react';
@@ -23,23 +24,26 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { city: citySlug } = await params;
-  const place = getPlaceBySlug(citySlug);
-  if (!place || place.type !== 'city') {
+  const place = getCityBySlug(citySlug);
+  if (!place) {
     return { title: 'City Time Not Found | Dayline' };
   }
 
   const report = generateCityTimeReport(place);
   const locationLabel = formatPlaceWithZone(place);
   const canonical = `${siteConfig.siteUrl}/what-time-is-it-in/${place.slug}`;
+  const compareCities = ['London', 'New York', 'Tokyo', 'Sydney']
+    .filter((name) => name.toLowerCase() !== place.name.toLowerCase())
+    .slice(0, 3);
   const title = `What Time is it in ${locationLabel}? Live Clock & Time Difference`;
-  const description = `Current local time in ${locationLabel}. Exact sunrise, sunset, UTC offset (${report.utcOffsetStr}), daylight saving status, and time differences to London, New York and Tokyo.`;
+  const description = `Current local time in ${locationLabel}. Exact sunrise, sunset, UTC offset (${report.utcOffsetStr}), daylight saving status, and time differences to ${compareCities[0]}, ${compareCities[1]} and ${compareCities[2]}.`;
 
   return buildPageMetadata({
     title,
     description,
     canonical,
     robots: {
-      index: report.isIndexable,
+      index: report.isIndexable && getActiveWave() >= 2,
       follow: true,
     },
   });
@@ -47,8 +51,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function WhatTimeIsInCityPage({ params }: PageProps) {
   const { city: citySlug } = await params;
-  const place = getPlaceBySlug(citySlug);
-  if (!place || place.type !== 'city') {
+  const place = getCityBySlug(citySlug);
+  if (!place) {
     notFound();
   }
 

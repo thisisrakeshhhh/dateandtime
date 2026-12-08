@@ -1,18 +1,35 @@
-import React from "react";
-import { AnnualTimeDifferenceProfile } from "@/lib/time";
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { DateTime } from "luxon";
+import {
+  AnnualTimeDifferenceProfile,
+  getAnnualTimeDifferenceProfile,
+} from "@/lib/time";
 import { CalendarRange } from "lucide-react";
 
 interface YearDifferenceStripProps {
   fromName: string;
   toName: string;
+  fromZone?: string;
+  toZone?: string;
   profile: AnnualTimeDifferenceProfile;
 }
 
 export default function YearDifferenceStrip({
   fromName,
   toName,
-  profile,
+  fromZone,
+  toZone,
+  profile: initialProfile,
 }: YearDifferenceStripProps) {
+  const [profile, setProfile] = useState<AnnualTimeDifferenceProfile>(initialProfile);
+
+  useEffect(() => {
+    if (fromZone && toZone) {
+      setProfile(getAnnualTimeDifferenceProfile(fromZone, toZone, DateTime.now()));
+    }
+  }, [fromZone, toZone]);
   const uniqueOffsets = Array.from(
     new Set(profile.months.map((m) => m.diffMinutes))
   ).sort((a, b) => a - b);
@@ -41,13 +58,13 @@ export default function YearDifferenceStrip({
           <h2 className="text-base sm:text-lg font-semibold text-[#222222] dark:text-white flex items-center gap-2">
             <CalendarRange className="w-4 h-4 text-[#E85D4E]" />
             <span>
-              {fromName} to {toName} Difference Through {profile.year}
+              {fromName} to {toName} Difference ({profile.rangeLabel})
             </span>
           </h2>
           <p className="text-xs text-[#6B6B6B] dark:text-[#A0A0A0] mt-0.5">
             {profile.isConstantYearRound
               ? `Constant year-round gap (${profile.minDiffLabel}) — neither location shifts clocks for Daylight Saving Time.`
-              : `Swings between ${profile.minDiffLabel} and ${profile.maxDiffLabel} across ${profile.year} due to Daylight Saving Time transitions.`}
+              : `Swings between ${profile.minDiffLabel} and ${profile.maxDiffLabel} over the next 12 months due to Daylight Saving Time transitions.`}
           </p>
         </div>
         {!profile.isConstantYearRound && (

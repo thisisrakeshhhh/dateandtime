@@ -83,7 +83,7 @@ export default async function DaylightSavingCountryPage({ params }: PageProps) {
   };
 
   return (
-    <main className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-background py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -264,6 +264,6 @@ export default async function DaylightSavingCountryPage({ params }: PageProps) {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

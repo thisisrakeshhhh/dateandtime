@@ -21,7 +21,7 @@ const FAQS = [
   {
     question: "What are the typical US shift timings in India (IST)?",
     answer:
-      "Most Indian IT, BPO, and remote teams work one of two primary schedules: the US Eastern Shift (6:30 PM to 3:30 AM IST in winter, shifting to 5:30 PM to 2:30 AM IST in summer) or the US Pacific Shift (8:30 PM to 5:30 AM IST in winter, shifting to 7:30 PM to 4:30 AM IST in summer). Both provide 8 to 9 hours of coverage matching North American business hours.",
+      "Most Indian IT, BPO, and remote teams work one of two primary schedules: the US Eastern Shift (7:30 PM to 4:30 AM IST in winter, shifting to 6:30 PM to 3:30 AM IST in summer for 9 AM – 6 PM ET) or the US Pacific Shift (10:30 PM to 7:30 AM IST in winter, shifting to 9:30 PM to 6:30 AM IST in summer for 9 AM – 6 PM PT).",
   },
   {
     question: "How do US Daylight Saving Time (DST) transitions affect my shift in India?",
@@ -66,29 +66,12 @@ export default function UsShiftTimingsInIstPage() {
     ],
   };
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: FAQS.map((f) => ({
-      "@type": "Question",
-      name: f.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.answer,
-      },
-    })),
-  };
-
   return (
     <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
-      {/* Schemas */}
+      {/* Breadcrumb Schema (FAQPage schema is emitted by FaqBlock below) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       {/* Breadcrumb Navigation */}
@@ -146,8 +129,8 @@ export default function UsShiftTimingsInIstPage() {
                 Equivalent to 9:00 AM – 6:00 PM Eastern Time.
               </p>
               <ul className="text-xs space-y-1 font-mono text-neutral-800 dark:text-neutral-200">
-                <li>• <strong>Winter (EST):</strong> 6:30 PM – 3:30 AM IST</li>
-                <li>• <strong>Summer (EDT):</strong> 5:30 PM – 2:30 AM IST</li>
+                <li>• <strong>Winter (EST):</strong> 7:30 PM – 4:30 AM IST</li>
+                <li>• <strong>Summer (EDT):</strong> 6:30 PM – 3:30 AM IST</li>
               </ul>
             </div>
 
@@ -159,8 +142,8 @@ export default function UsShiftTimingsInIstPage() {
                 Equivalent to 9:00 AM – 6:00 PM Pacific Time.
               </p>
               <ul className="text-xs space-y-1 font-mono text-neutral-800 dark:text-neutral-200">
-                <li>• <strong>Winter (PST):</strong> 8:30 PM – 5:30 AM IST</li>
-                <li>• <strong>Summer (PDT):</strong> 7:30 PM – 4:30 AM IST</li>
+                <li>• <strong>Winter (PST):</strong> 10:30 PM – 7:30 AM IST</li>
+                <li>• <strong>Summer (PDT):</strong> 9:30 PM – 6:30 AM IST</li>
               </ul>
             </div>
           </div>

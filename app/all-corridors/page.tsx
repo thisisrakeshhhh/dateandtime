@@ -37,7 +37,7 @@ export default function AllCorridorsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-background py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -122,6 +122,6 @@ export default function AllCorridorsPage() {
           ))}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -36,7 +36,7 @@ export default function CountriesHubPage() {
   };
 
   return (
-    <main className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-background py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -133,6 +133,6 @@ export default function CountriesHubPage() {
           })}
         </div>
       </div>
-    </main>
+    </div>
   );
 }

@@ -24,10 +24,10 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default function EventPage() {
   return (
-    <main className="min-h-screen bg-background py-8">
+    <div className="min-h-screen bg-background py-8">
       <Suspense fallback={<div className="max-w-4xl mx-auto p-8 text-center text-muted">Loading event details...</div>}>
         <EventClient />
       </Suspense>
-    </main>
+    </div>
   );
 }

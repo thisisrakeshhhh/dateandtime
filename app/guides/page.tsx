@@ -31,7 +31,7 @@ export default function GuidesHubPage() {
     <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
 
       <header className="space-y-3 max-w-3xl">

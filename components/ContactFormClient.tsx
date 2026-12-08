@@ -8,6 +8,7 @@ export default function ContactFormClient() {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState(''); // Honeypot field
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [statusMsg, setStatusMsg] = useState('');
 
@@ -20,7 +21,7 @@ export default function ContactFormClient() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({ name, email, subject, message, website }),
       });
 
       const data = await res.json();
@@ -68,6 +69,19 @@ export default function ContactFormClient() {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+        {/* Honeypot field for bot filtering */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="contact-website">Website</label>
+          <input
+            id="contact-website"
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
         <div>
           <label className="block font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
             Your Full Name

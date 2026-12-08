@@ -39,7 +39,7 @@ export default function CountriesHubPage() {
     <div className="min-h-screen bg-background py-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6">

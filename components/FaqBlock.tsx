@@ -18,7 +18,7 @@ export default function FaqBlock({
       {/* FAQPage JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       <h2 className="text-xl font-semibold text-neutral-900 dark:text-white tracking-tight mb-5">

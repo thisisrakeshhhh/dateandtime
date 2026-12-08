@@ -71,7 +71,7 @@ export default function UkShiftTimingsInIstPage() {
       {/* Breadcrumb Schema (FAQPage schema is emitted by FaqBlock below) */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c") }}
       />
 
       {/* Breadcrumb Navigation */}

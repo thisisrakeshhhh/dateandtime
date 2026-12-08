@@ -43,7 +43,14 @@ export async function POST(req: NextRequest) {
     // 4. Parse and validate JSON body
     let body: Record<string, unknown>;
     try {
-      body = await req.json();
+      const parsed = await req.json();
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return NextResponse.json(
+          { success: false, error: 'Invalid JSON request body.' },
+          { status: 400 }
+        );
+      }
+      body = parsed as Record<string, unknown>;
     } catch {
       return NextResponse.json(
         { success: false, error: 'Invalid JSON request body.' },
@@ -51,9 +58,29 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const name = typeof body.name === 'string' ? body.name.trim() : '';
-    const email = typeof body.email === 'string' ? body.email.trim() : '';
-    const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
+    // Reject unexpected fields or filled honeypot
+    const allowedKeys = new Set(['name', 'email', 'subject', 'message', 'website']);
+    for (const key of Object.keys(body)) {
+      if (!allowedKeys.has(key)) {
+        return NextResponse.json(
+          { success: false, error: 'Unexpected fields in request.' },
+          { status: 400 }
+        );
+      }
+    }
+    if (typeof body.website === 'string' && body.website.trim().length > 0) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid submission.' },
+        { status: 400 }
+      );
+    }
+
+    const sanitizeHeaderText = (val: unknown) =>
+      typeof val === 'string' ? val.replace(/[\r\n]+/g, ' ').trim() : '';
+
+    const name = sanitizeHeaderText(body.name);
+    const email = sanitizeHeaderText(body.email);
+    const subject = sanitizeHeaderText(body.subject);
     const message = typeof body.message === 'string' ? body.message.trim() : '';
 
     if (!name || !email || !subject || !message) {

@@ -20,7 +20,8 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: siteConfig.name,
-    url: siteConfig.siteUrl,
+    alternateName: ["Dayline Clock", "daylineclock.com"],
+    url: `${siteConfig.siteUrl}/`,
     description: siteConfig.description,
     potentialAction: {
       "@type": "SearchAction",
@@ -33,8 +34,13 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: siteConfig.name,
-    url: siteConfig.siteUrl,
-    logo: `${siteConfig.siteUrl}/icon`,
+    url: `${siteConfig.siteUrl}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteConfig.siteUrl}/icon`,
+      width: 96,
+      height: 96,
+    },
   };
 
   const webAppJsonLd = {

@@ -213,6 +213,31 @@ body {
   color: #fef08a;
 }
 
+/* Country hover tooltip */
+.country-hover-tooltip {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-radius: 10px !important;
+  padding: 5px 10px !important;
+  box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.2) !important;
+  color: #0f172a !important;
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  pointer-events: none !important;
+}
+
+.country-hover-tooltip::before {
+  display: none !important;
+}
+
+.dark .country-hover-tooltip {
+  background: rgba(15, 23, 42, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 10px 24px -4px rgba(0, 0, 0, 0.55) !important;
+}
+
 /* Mobile touch responsiveness & clean horizontal scrollbars */
 button,
 a,

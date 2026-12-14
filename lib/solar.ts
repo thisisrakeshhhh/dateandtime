@@ -10,9 +10,12 @@ export interface SubsolarPoint {
 
 export interface SolarTerminatorData {
   subsolarPoint: SubsolarPoint;
+  antisolarPoint: SubsolarPoint;
   declinationDegrees: number;
   // Leaflet expects array of [lat, lng] coordinates
   nightPolygonLatLngs: [number, number][];
+  // 4 stepped twilight bands: 0° (civil/sunset), -6° (civil), -12° (nautical), -18° (astronomical/deep night)
+  twilightBandsLatLngs: [number, number][][];
 }
 
 const DEG_TO_RAD = Math.PI / 180;
@@ -123,9 +126,100 @@ export function computeSolarTerminator(date: Date = new Date()): SolarTerminator
   // Return to the first point
   points.push(points[0]);
 
+  const antisolarLng =
+    ((((subsolar.lng + 180 + 180) % 360) + 360) % 360) - 180;
+  const antisolarPoint: SubsolarPoint = {
+    lat: -subsolar.lat,
+    lng: antisolarLng,
+  };
+
+  const twilightBandsLatLngs: [number, number][][] = [
+    points,
+    computeTwilightBandPolygon(subsolar, -6),
+    computeTwilightBandPolygon(subsolar, -12),
+    computeTwilightBandPolygon(subsolar, -18),
+  ];
+
   return {
     subsolarPoint: subsolar,
+    antisolarPoint,
     declinationDegrees: subsolar.lat,
     nightPolygonLatLngs: points,
+    twilightBandsLatLngs,
   };
+}
+
+/**
+ * Computes a Leaflet polygon for the region where solar elevation is below depressionDeg (e.g. -6, -12, -18).
+ */
+export function computeTwilightBandPolygon(
+  subsolar: SubsolarPoint,
+  depressionDeg: number
+): [number, number][] {
+  const decRad = subsolar.lat * DEG_TO_RAD;
+  const subsolarLngRad = subsolar.lng * DEG_TO_RAD;
+  const sinH = Math.sin(depressionDeg * DEG_TO_RAD);
+
+  // If |declination| > |depressionDeg|, the dark region contains the dark pole and spans all longitudes [-180, 180].
+  if (Math.abs(subsolar.lat) > Math.abs(depressionDeg) + 0.05) {
+    const points: [number, number][] = [];
+    const A = Math.sin(decRad);
+    const cosDec = Math.cos(decRad);
+    const step = 3;
+
+    for (let lon = -180; lon <= 180; lon += step) {
+      const deltaLon = lon * DEG_TO_RAD - subsolarLngRad;
+      const B = cosDec * Math.cos(deltaLon);
+      const R = Math.sqrt(A * A + B * B);
+      const ratio = Math.max(-1, Math.min(1, sinH / R));
+      const u = Math.asin(ratio);
+      const alpha = Math.atan2(B, A);
+
+      let latRad: number;
+      if (A >= 0) {
+        latRad = u - alpha;
+      } else {
+        latRad = Math.PI - u - alpha;
+        // Normalize to [-PI, PI]
+        latRad = ((((latRad + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
+      }
+
+      const lat = Math.max(-85, Math.min(85, latRad * RAD_TO_DEG));
+      points.push([lat, lon]);
+    }
+
+    const darkPoleLat = subsolar.lat >= 0 ? -85 : 85;
+    points.push([darkPoleLat, 180]);
+    points.push([darkPoleLat, -180]);
+    points.push(points[0]);
+    return points;
+  }
+
+  // Near equinox (|declination| <= |depressionDeg|): the dark region is a spherical cap
+  // centered on the antisolar point with angular radius rho = 90° + depressionDeg.
+  const antiLatRad = -decRad;
+  const antiLng = ((((subsolar.lng + 180 + 180) % 360) + 360) % 360) - 180;
+  const rho = (90 + depressionDeg) * DEG_TO_RAD;
+  const sinAntiLat = Math.sin(antiLatRad);
+  const cosAntiLat = Math.cos(antiLatRad);
+  const sinRho = Math.sin(rho);
+  const cosRho = Math.cos(rho);
+
+  const points: [number, number][] = [];
+  for (let az = 0; az <= 360; az += 4) {
+    const theta = az * DEG_TO_RAD;
+    const sinLat = Math.max(
+      -1,
+      Math.min(1, sinAntiLat * cosRho + cosAntiLat * sinRho * Math.cos(theta))
+    );
+    const latRad = Math.asin(sinLat);
+    const dLon = Math.atan2(
+      Math.sin(theta) * sinRho * cosAntiLat,
+      cosRho - sinAntiLat * sinLat
+    );
+    const lat = Math.max(-85, Math.min(85, latRad * RAD_TO_DEG));
+    const lng = antiLng + dLon * RAD_TO_DEG;
+    points.push([lat, lng]);
+  }
+  return points;
 }
